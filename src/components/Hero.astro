@@ -1,0 +1,517 @@
+---
+import Terminal from './Terminal.astro';
+import WaitlistForm from './WaitlistForm.astro';
+---
+
+<section class="hero-shell">
+  <div class="hero-copy-wrap">
+    <div id="hero-badge" class="hero-badge">
+      <span class="hero-badge-dot" aria-hidden="true"></span>
+      Works with Claude Code today
+    </div>
+
+    <h1 id="hero-headline" class="hero-headline">
+      Your coding agent<br />
+      forgets everything<span class="hero-accent">.</span>
+    </h1>
+
+    <p id="hero-sub" class="hero-sub">
+      Persistent memory for AI coding agents.<br />
+      Local-first. Works with Claude Code today.
+    </p>
+
+    <div id="hero-waitlist-panel" class="hero-waitlist-panel">
+      <div class="hero-waitlist-copy">
+        <span class="hero-waitlist-label">Join the waitlist</span>
+        <span class="hero-waitlist-note">Launch updates only.</span>
+      </div>
+
+      <WaitlistForm
+        formClass="hero-waitlist-form"
+        wrapperClass="hero-waitlist-rail"
+        inputClass="hero-waitlist-input"
+        buttonClass="hero-waitlist-btn"
+        statusClass="hero-waitlist-status"
+        placeholder="Enter your email"
+        buttonText="Join waitlist"
+        loadingText="Joining..."
+        successText="You're on the list."
+        successBehavior="inline"
+      />
+    </div>
+  </div>
+
+  <a id="hero-scroll-cue" class="hero-scroll-cue" href="#hero-demo">
+    <span class="hero-scroll-text">Scroll</span>
+    <span class="hero-scroll-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M3 5.25 7 9.25 11 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </span>
+  </a>
+</section>
+
+<section id="hero-demo" class="hero-demo-section" aria-labelledby="hero-demo-title">
+  <div class="hero-demo-copy">
+    <p class="hero-demo-kicker">Live Claude Code demo</p>
+    <h2 id="hero-demo-title" class="hero-demo-title">
+      Watch it recover context before wasting steps.
+    </h2>
+    <p class="hero-demo-description">
+      LocalRecall brings back workflow rules, project constraints, and previous pitfalls exactly when the agent needs them.
+    </p>
+  </div>
+
+  <div id="hero-terminal" class="hero-terminal-wrap">
+    <Terminal />
+  </div>
+</section>
+
+<style is:global>
+  .hero-shell {
+    position: relative;
+    z-index: 10;
+    min-height: 100svh;
+    padding: 118px 24px 28px;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+  }
+
+  .hero-copy-wrap {
+    max-width: 920px;
+    margin: 0 auto 11vh;
+    text-align: center;
+  }
+
+  .hero-badge {
+    opacity: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(201, 123, 86, 0.24);
+    background: rgba(255, 255, 255, 0.028);
+    color: rgba(244, 241, 235, 0.72);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    font-weight: 610;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(201, 123, 86, 0.45);
+  }
+
+  .hero-headline {
+    opacity: 0;
+    margin: 22px auto 16px;
+    max-width: 920px;
+    color: var(--text-primary);
+    font-family: 'Open Sans', 'Manrope Variable', sans-serif;
+    font-size: clamp(3rem, 6.1vw, 5.2rem);
+    font-weight: 700;
+    letter-spacing: -0.065em;
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  .hero-accent {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    opacity: 0;
+    max-width: 520px;
+    margin: 0 auto;
+    color: rgba(244, 241, 235, 0.64);
+    font-size: clamp(0.98rem, 1.65vw, 1.12rem);
+    font-weight: 510;
+    line-height: 1.58;
+  }
+
+  .hero-waitlist-panel {
+    opacity: 0;
+    margin: 26px auto 0;
+    width: min(100%, 560px);
+    display: grid;
+    gap: 10px;
+    text-align: center;
+    transition: transform 220ms ease, opacity 220ms ease;
+  }
+
+  .hero-waitlist-panel:hover {
+    transform: translateY(-1px);
+  }
+
+  .hero-waitlist-copy {
+    display: inline-flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-waitlist-label {
+    color: rgba(244, 241, 235, 0.88);
+    font-size: 14px;
+    font-weight: 590;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-waitlist-note {
+    color: rgba(244, 241, 235, 0.42);
+    font-size: 13px;
+  }
+
+  .hero-waitlist-form {
+    margin-top: 2px;
+  }
+
+  .hero-waitlist-rail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 62px;
+    padding: 6px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.024), rgba(255, 255, 255, 0.012)),
+      rgba(8, 8, 9, 0.56);
+    box-shadow:
+      0 20px 44px rgba(0, 0, 0, 0.18),
+      0 1px 0 rgba(255, 255, 255, 0.045) inset;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .hero-waitlist-rail:focus-within {
+    border-color: rgba(201, 123, 86, 0.28);
+    box-shadow:
+      0 24px 52px rgba(0, 0, 0, 0.2),
+      0 0 0 4px rgba(201, 123, 86, 0.05);
+    transform: translateY(-1px);
+  }
+
+  .hero-waitlist-input {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    border: none;
+    background: transparent;
+    padding: 0 18px;
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+  }
+
+  .hero-waitlist-input::placeholder {
+    color: rgba(244, 241, 235, 0.28);
+  }
+
+  .hero-waitlist-btn {
+    height: 52px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 16px;
+    background: #f4f1eb;
+    color: #111113;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+    transition:
+      transform 180ms ease,
+      background 180ms ease,
+      box-shadow 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .hero-waitlist-btn:hover {
+    transform: translateY(-1px);
+    background: #fff;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+  }
+
+  .hero-waitlist-status {
+    min-height: 18px;
+    color: rgba(244, 241, 235, 0.48);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .hero-waitlist-status.is-success {
+    color: #64d97c;
+  }
+
+  .hero-waitlist-status.is-error {
+    color: #f28585;
+  }
+
+  .hero-scroll-cue {
+    opacity: 0;
+    margin: 0 auto;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    color: rgba(244, 241, 235, 0.46);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 180ms ease, transform 180ms ease;
+  }
+
+  .hero-scroll-cue:hover {
+    color: rgba(244, 241, 235, 0.78);
+    transform: translateY(-1px);
+  }
+
+  .hero-scroll-text {
+    line-height: 1;
+  }
+
+  .hero-scroll-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    animation: hero-scroll-drift 1.8s ease-in-out infinite;
+  }
+
+  .hero-demo-section {
+    position: relative;
+    z-index: 10;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 38px 24px 84px;
+  }
+
+  .hero-demo-copy {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 34px;
+  }
+
+  .hero-demo-kicker {
+    color: var(--accent-strong);
+    font-size: 12px;
+    font-weight: 680;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-demo-title {
+    color: var(--text-primary);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .hero-demo-description {
+    margin: 16px auto 0;
+    max-width: 620px;
+    color: rgba(244, 241, 235, 0.6);
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .hero-terminal-wrap {
+    opacity: 0;
+    max-width: 1020px;
+    margin: 0 auto;
+    transform: translateY(30px) scale(0.985);
+    filter: blur(10px);
+  }
+
+  @media (max-width: 900px) {
+    .hero-shell {
+      min-height: auto;
+      padding-top: 118px;
+      padding-bottom: 28px;
+    }
+
+    .hero-headline {
+      font-size: clamp(3rem, 10vw, 5rem);
+      line-height: 1;
+    }
+
+    .hero-demo-section {
+      padding-top: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-shell {
+      padding: 110px 20px 26px;
+    }
+
+    .hero-badge {
+      font-size: 11px;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.75rem, 14vw, 4.4rem);
+      letter-spacing: -0.07em;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+    }
+
+    .hero-copy-wrap {
+      margin-bottom: 5vh;
+    }
+
+    .hero-waitlist-panel {
+      width: 100%;
+    }
+
+    .hero-waitlist-note {
+      font-size: 12px;
+    }
+
+    .hero-waitlist-rail {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      min-height: unset;
+      padding: 8px;
+      border-radius: 18px;
+    }
+
+    .hero-waitlist-input {
+      height: 46px;
+      padding: 0 14px;
+      font-size: 14px;
+    }
+
+    .hero-waitlist-btn {
+      width: 100%;
+      height: 48px;
+    }
+
+    .hero-scroll-cue {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-demo-copy {
+      margin-bottom: 24px;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.set(['#hero-badge', '#hero-headline', '#hero-sub', '#hero-waitlist-panel', '#hero-scroll-cue', '#hero-terminal'], {
+    y: 24,
+    opacity: 0,
+  });
+
+  const heroTl = gsap.timeline({ delay: 0.12 });
+  heroTl
+    .to('#hero-badge', { opacity: 1, y: 0, duration: 0.46, ease: 'power2.out' })
+    .to('#hero-headline', { opacity: 1, y: 0, duration: 0.62, ease: 'power2.out' }, '-=0.2')
+    .to('#hero-sub', { opacity: 1, y: 0, duration: 0.46, ease: 'power2.out' }, '-=0.28')
+    .to('#hero-waitlist-panel', { opacity: 1, y: 0, duration: 0.54, ease: 'power2.out' }, '-=0.24')
+    .to('#hero-scroll-cue', { opacity: 1, y: 0, duration: 0.42, ease: 'power2.out' }, '-=0.16');
+
+  heroTl.add(() => {
+    gsap.to('#hero-badge', {
+      y: -4,
+      duration: 2.2,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+    });
+  });
+
+  ScrollTrigger.create({
+    trigger: '#hero-demo',
+    start: 'top 76%',
+    once: true,
+    onEnter: () => {
+      gsap.to('#hero-terminal', {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        filter: 'blur(0px)',
+        duration: 0.82,
+        ease: 'power2.out',
+      });
+    },
+  });
+
+  const demoEl = document.getElementById('hero-demo');
+  let heroSnapped = false;
+  let touchStartY = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const snapToDemo = () => {
+    if (heroSnapped || reducedMotion || !demoEl) {
+      return;
+    }
+
+    heroSnapped = true;
+    demoEl.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
+
+  const shouldSnap = () => window.scrollY < Math.max(140, window.innerHeight * 0.18);
+
+  const onWheel = (event: WheelEvent) => {
+    if (event.deltaY <= 8 || !shouldSnap()) {
+      return;
+    }
+
+    event.preventDefault();
+    snapToDemo();
+    window.removeEventListener('wheel', onWheel);
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    touchStartY = event.touches[0]?.clientY ?? 0;
+  };
+
+  const onTouchMove = (event: TouchEvent) => {
+    const currentY = event.touches[0]?.clientY ?? touchStartY;
+    if (touchStartY - currentY <= 14 || !shouldSnap()) {
+      return;
+    }
+
+    event.preventDefault();
+    snapToDemo();
+    window.removeEventListener('touchmove', onTouchMove);
+  };
+
+  window.addEventListener('wheel', onWheel, { passive: false });
+  window.addEventListener('touchstart', onTouchStart, { passive: true });
+  window.addEventListener('touchmove', onTouchMove, { passive: false });
+
+</script>

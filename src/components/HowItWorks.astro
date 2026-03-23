@@ -1,0 +1,149 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Install',
+    description:
+      'One command adds LocalRecall to Claude Code as an MCP server. No configuration required.',
+    code: 'localrecall install',
+  },
+  {
+    number: '02',
+    title: 'Agent learns',
+    description:
+      'As you work, the agent writes facts, pitfalls, and preferences to persistent memory. Automatically.',
+    code: 'write_memory({ type: "pitfall", ... })',
+  },
+  {
+    number: '03',
+    title: 'Agent recalls',
+    description:
+      'Before every commit, file touch, or style choice — the agent searches memory first. Every session.',
+    code: 'search_memory("convention")',
+  },
+];
+---
+
+<section
+  id="how-it-works"
+  style="
+    position: relative;
+    z-index: 10;
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  "
+>
+  <div style="text-align: center; margin-bottom: 64px;">
+    <p
+      class="section-heading"
+      style="
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 14px;
+      "
+    >
+      How it works
+    </p>
+    <h2
+      class="section-heading"
+      style="
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      "
+    >
+      Memory that works<br />the way you work
+    </h2>
+  </div>
+
+  <div
+    style="
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    "
+  >
+    {
+      steps.map((step) => (
+        <div
+          class="how-card"
+          style="
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 32px 28px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: border-color 0.2s ease, background 0.2s ease;
+            position: relative;
+            overflow: hidden;
+          "
+          onmouseover="this.style.borderColor='var(--accent-border)'; this.style.background='rgba(201,123,86,0.035)'"
+          onmouseout="this.style.borderColor='var(--border-card)'; this.style.background='rgba(255,255,255,0.03)'"
+        >
+          <!-- Step number -->
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 700;
+              letter-spacing: 0.04em;
+              margin-bottom: 20px;
+              background: linear-gradient(135deg, var(--accent), #f0c2a7);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              font-family: 'JetBrains Mono', monospace;
+            "
+          >
+            {step.number}
+          </div>
+
+          <h3
+            style="
+              font-size: 1.2rem;
+              font-weight: 700;
+              color: #ffffff;
+              margin-bottom: 12px;
+              letter-spacing: -0.02em;
+            "
+          >
+            {step.title}
+          </h3>
+
+          <p
+            style="
+              font-size: 14.5px;
+              color: var(--text-secondary);
+              line-height: 1.65;
+              margin-bottom: 24px;
+            "
+          >
+            {step.description}
+          </p>
+
+          <!-- Code snippet -->
+          <div
+            style="
+              background: rgba(255,255,255,0.03);
+              border: 1px solid rgba(255,255,255,0.07);
+              border-radius: 8px;
+              padding: 10px 14px;
+              font-family: 'JetBrains Mono', monospace;
+              font-size: 12px;
+              color: var(--accent-strong);
+              letter-spacing: 0.01em;
+            "
+          >
+            <span style="color: rgba(255,255,255,0.3); margin-right: 6px;">$</span>{step.code}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

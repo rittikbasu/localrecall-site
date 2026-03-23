@@ -1,0 +1,159 @@
+---
+---
+
+<div id="starfield" class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+  <div class="bg-base"></div>
+  <div class="bg-grid"></div>
+  <canvas id="star-canvas" class="absolute inset-0 h-full w-full"></canvas>
+  <div class="glints" aria-hidden="true">
+    <span class="glint top-[28%] left-[10%]"></span>
+    <span class="glint top-[43%] left-[61%]"></span>
+    <span class="glint top-[70%] left-[78%]"></span>
+  </div>
+  <div class="vignette"></div>
+</div>
+
+<style>
+  #starfield .bg-base {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.035) 0, transparent 18%),
+      radial-gradient(circle at 50% 68%, rgba(255, 255, 255, 0.03) 0, transparent 26%),
+      radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.025) 0, transparent 30%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent 24%),
+      linear-gradient(180deg, #121213 0%, #0c0c0d 55%, #0a0a0b 100%);
+  }
+
+  #starfield .bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 160px 160px;
+    mask-image: linear-gradient(180deg, transparent 4%, black 14%, black 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 4%, black 14%, black 86%, transparent 100%);
+  }
+
+  #starfield .glints {
+    position: absolute;
+    inset: 0;
+  }
+
+  #starfield .glint {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    opacity: 0.8;
+  }
+
+  #starfield .glint::before,
+  #starfield .glint::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: rgba(244, 241, 235, 0.72);
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+  }
+
+  #starfield .glint::before {
+    width: 1px;
+    height: 16px;
+  }
+
+  #starfield .glint::after {
+    width: 16px;
+    height: 1px;
+  }
+
+  #starfield .vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 34%, transparent 0, transparent 30%, rgba(0, 0, 0, 0.16) 68%, rgba(0, 0, 0, 0.54) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 15%, transparent 82%, rgba(0, 0, 0, 0.38));
+  }
+  @media (max-width: 720px) {
+    #starfield .bg-grid {
+      background-size: 112px 112px;
+      opacity: 0.42;
+    }
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('star-canvas') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const particleSeed = Array.from({ length: 95 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    size: Math.random() * 1.6 + 0.35,
+    opacity: Math.random() * 0.35 + 0.06,
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawStars();
+  }
+
+  function drawStars() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    ctx.clearRect(0, 0, width, height);
+
+    for (const particle of particleSeed) {
+      const x = particle.x * width;
+      const y = particle.y * height;
+      ctx.beginPath();
+      ctx.arc(x, y, particle.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`;
+      ctx.fill();
+    }
+
+    for (let i = 0; i < 14; i++) {
+      const glowX = ((i * 67) % 100) / 100;
+      const glowY = ((i * 43) % 100) / 100;
+      const radius = 72 + (i % 4) * 28;
+      const gradient = ctx.createRadialGradient(
+        glowX * width,
+        glowY * height,
+        0,
+        glowX * width,
+        glowY * height,
+        radius
+      );
+      gradient.addColorStop(0, 'rgba(255,255,255,0.04)');
+      gradient.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  async function animateGlints() {
+    const { gsap } = await import('gsap');
+    const glints = document.querySelectorAll('.glint');
+    glints.forEach((glint, index) => {
+      gsap.to(glint, {
+        opacity: 0.35,
+        scale: 0.8,
+        duration: 2.8 + index * 0.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    });
+  }
+
+  animateGlints();
+</script>

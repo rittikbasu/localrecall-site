@@ -1,0 +1,157 @@
+---
+interface Props {
+  buttonClass: string;
+  buttonText: string;
+  formClass: string;
+  inputClass: string;
+  loadingText: string;
+  placeholder: string;
+  statusClass: string;
+  successBehavior: 'inline' | 'replace';
+  successText: string;
+  wrapperClass?: string;
+}
+
+const {
+  buttonClass,
+  buttonText,
+  formClass,
+  inputClass,
+  loadingText,
+  placeholder,
+  statusClass,
+  successBehavior,
+  successText,
+  wrapperClass,
+} = Astro.props;
+---
+
+<div
+  data-waitlist-root
+  data-button-text={buttonText}
+  data-loading-text={loadingText}
+  data-success-behavior={successBehavior}
+  data-success-text={successText}
+>
+  <form data-waitlist-form class={formClass}>
+    {
+      wrapperClass ? (
+        <div class={wrapperClass}>
+          <input
+            data-waitlist-email
+            class={inputClass}
+            type="email"
+            placeholder={placeholder}
+            autocomplete="email"
+            required
+          />
+          <button data-waitlist-btn class={buttonClass} type="submit">{buttonText}</button>
+        </div>
+      ) : (
+        <>
+          <input
+            data-waitlist-email
+            class={inputClass}
+            type="email"
+            placeholder={placeholder}
+            autocomplete="email"
+            required
+          />
+          <button data-waitlist-btn class={buttonClass} type="submit">{buttonText}</button>
+        </>
+      )
+    }
+  </form>
+
+  <div data-waitlist-status class={statusClass} aria-live="polite"></div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+
+  const roots = document.querySelectorAll<HTMLElement>('[data-waitlist-root]');
+
+  roots.forEach((root) => {
+    if (root.dataset.waitlistBound === 'true') {
+      return;
+    }
+    root.dataset.waitlistBound = 'true';
+
+    const form = root.querySelector<HTMLFormElement>('[data-waitlist-form]');
+    const emailInput = root.querySelector<HTMLInputElement>('[data-waitlist-email]');
+    const btn = root.querySelector<HTMLButtonElement>('[data-waitlist-btn]');
+    const statusEl = root.querySelector<HTMLElement>('[data-waitlist-status]');
+
+    if (!form || !emailInput || !btn || !statusEl) {
+      return;
+    }
+
+    const buttonText = root.dataset.buttonText || 'Join';
+    const loadingText = root.dataset.loadingText || '...';
+    const successText = root.dataset.successText || "You're on the list.";
+    const successBehavior = root.dataset.successBehavior || 'inline';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = loadingText;
+      btn.style.opacity = '0.7';
+      statusEl.textContent = '';
+      statusEl.classList.remove('is-success', 'is-error');
+
+      try {
+        const response = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed');
+        }
+
+        statusEl.textContent = successText;
+        statusEl.classList.add('is-success');
+        emailInput.value = '';
+
+        if (successBehavior === 'replace') {
+          form.style.display = 'none';
+          statusEl.style.opacity = '0';
+          statusEl.style.transform = 'scale(0.95)';
+
+          gsap.to(statusEl, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.4,
+            ease: 'back.out(1.5)',
+          });
+        } else {
+          btn.textContent = 'Joined';
+          btn.style.opacity = '1';
+        }
+      } catch (error: any) {
+        statusEl.textContent = error.message === 'Too many requests'
+          ? 'Too many attempts. Please try again later.'
+          : error.message === 'Invalid email'
+          ? 'Please enter a valid email address.'
+          : 'Something went wrong. Please try again.';
+        statusEl.classList.add('is-error');
+
+        gsap.fromTo(
+          form,
+          { x: -8 },
+          { x: 0, duration: 0.4, ease: 'elastic.out(1, 0.3)' }
+        );
+
+        btn.disabled = false;
+        btn.textContent = buttonText;
+        btn.style.opacity = '1';
+      }
+    });
+  });
+</script>

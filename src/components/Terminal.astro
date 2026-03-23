@@ -1,0 +1,678 @@
+---
+---
+
+<div id="terminal-wrapper" class="cc-terminal">
+  <div class="cc-shell">
+    <div class="cc-titlebar">
+      <div class="cc-traffic-lights" aria-hidden="true">
+        <span class="cc-light cc-light-red"></span>
+        <span class="cc-light cc-light-yellow"></span>
+        <span class="cc-light cc-light-green"></span>
+      </div>
+
+      <div class="cc-window-title">localrecall-site</div>
+
+      <button id="replay-btn" class="cc-replay-btn" type="button" aria-label="Replay terminal demo">
+        <span aria-hidden="true">↻</span>
+        <span>Replay</span>
+      </button>
+    </div>
+
+    <div class="cc-stage">
+      <div id="terminal-viewport" class="cc-viewport">
+        <div id="terminal-output" class="cc-output">
+          <section class="cc-home">
+            <div class="cc-home-panel">
+              <div class="cc-home-title">Claude Code <span>v2.1.81</span></div>
+
+              <div class="cc-home-grid">
+                <div class="cc-home-left">
+                  <div class="cc-home-welcome">Welcome back rittik!</div>
+                  <img src="/clawd.png" alt="LocalRecall mascot" />
+                  <div class="cc-home-meta">Sonnet 4.6 with medium effort · Claude Pro ·</div>
+                  <div class="cc-home-meta">~/dev/astro/localrecall-site</div>
+                </div>
+
+                <div class="cc-home-right">
+                  <div class="cc-home-right-section">
+                    <div class="cc-home-heading">Tips for getting started</div>
+                    <div class="cc-home-tip">Run /init to create a CLAUDE.md</div>
+                    <div class="cc-home-tip">Use /memory to inspect saved project rules</div>
+                    <div class="cc-home-muted">/help for more</div>
+                  </div>
+
+                  <div class="cc-home-right-section">
+                    <div class="cc-home-heading">Recent activity</div>
+                    <div class="cc-home-muted">No recent activity</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="terminal-statusbar" class="cc-statusbar cc-statusbar-hidden" aria-live="polite">
+        <span class="cc-status-icon" aria-hidden="true">✢</span>
+        <span id="terminal-status-text" class="cc-status-text"></span>
+      </div>
+
+      <div id="terminal-input-shell" class="cc-input-shell">
+        <div id="terminal-inputbar" class="cc-inputbar">
+          <span class="cc-input-chevron">›</span>
+          <span class="cc-input-line">
+            <span id="terminal-input-text" class="cc-input-text"></span><span id="terminal-cursor" class="cursor-blink hidden"></span>
+          </span>
+        </div>
+      </div>
+
+      <div id="terminal-mode-line" class="cc-mode-line"></div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .cc-terminal {
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .cc-shell {
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #080808;
+    box-shadow:
+      0 34px 90px rgba(0, 0, 0, 0.45),
+      0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .cc-titlebar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 16px;
+    background: #050505;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .cc-traffic-lights {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .cc-light {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .cc-light-red { background: #ff6057; }
+  .cc-light-yellow { background: #ffc230; }
+  .cc-light-green { background: #28ca42; }
+
+  .cc-window-title {
+    justify-self: center;
+    color: rgba(255, 255, 255, 0.92);
+    font-family: 'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .cc-replay-btn {
+    justify-self: end;
+    opacity: 0;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.58);
+    font-family: 'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition:
+      opacity 160ms ease,
+      color 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .cc-replay-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.92);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .cc-stage {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 26px 78px auto;
+    background: #020202;
+  }
+
+  .cc-viewport {
+    height: 650px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+
+  .cc-viewport::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .cc-viewport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .cc-viewport::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .cc-output {
+    min-height: 100%;
+    padding: 18px 18px 12px;
+    color: rgba(255, 255, 255, 0.94);
+    font-family: 'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.52;
+    text-align: left;
+  }
+
+  .cc-output > * {
+    width: 100%;
+  }
+
+  .cc-home {
+    opacity: 1;
+    margin-bottom: 18px;
+  }
+
+  .cc-home-panel {
+    min-inline-size: 0;
+    margin: 0;
+    position: relative;
+    border: 1px solid rgba(222, 148, 110, 0.8);
+    border-radius: 6px;
+    background: #14181c;
+    padding: 18px 0 0;
+  }
+
+  .cc-home-title {
+    position: absolute;
+    top: -11px;
+    left: 18px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    background: #14181c;
+    color: var(--accent-strong);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    padding: 0 10px;
+    margin: 0;
+  }
+
+  .cc-home-title::before,
+  .cc-home-title::after {
+    display: none;
+  }
+
+  .cc-home-title span:last-child {
+    color: rgba(255, 255, 255, 0.44);
+  }
+
+  .cc-home-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .cc-home-left,
+  .cc-home-right {
+    min-height: 270px;
+  }
+
+  .cc-home-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 26px 22px 18px;
+  }
+
+  .cc-home-right {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    border-left: 1px solid rgba(222, 148, 110, 0.5);
+  }
+
+  .cc-home-right-section {
+    padding: 16px 18px;
+  }
+
+  .cc-home-right-section + .cc-home-right-section {
+    border-top: 1px solid rgba(222, 148, 110, 0.5);
+  }
+
+  .cc-home-heading {
+    color: #ffa54a;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .cc-home-muted {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .cc-home-activity {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 18px;
+    align-items: start;
+  }
+
+  .cc-home-activity div:nth-child(odd) {
+    color: rgba(255, 255, 255, 0.58);
+  }
+
+  .cc-home-activity div:nth-child(even) {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .cc-home-welcome {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .cc-home-left img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .cc-home-meta {
+    color: rgba(255, 255, 255, 0.46);
+    line-height: 1.44;
+  }
+
+  .cc-home-tip {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .cc-home-tip + .cc-home-tip,
+  .cc-home-tip + .cc-home-muted {
+    margin-top: 2px;
+  }
+
+  .cc-user-prompt-row {
+    opacity: 0;
+    margin-top: 8px;
+  }
+
+  .cc-user-prompt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 2px;
+    background: #3a3836;
+    color: rgba(255, 255, 255, 0.96);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .cc-user-prompt-marker {
+    flex: 0 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .cc-user-prompt-text {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.42;
+  }
+
+  .cc-event {
+    opacity: 0;
+    display: grid;
+    grid-template-columns: 15px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    justify-items: start;
+    margin-top: 8px;
+  }
+
+  .cc-dot {
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .cc-dot-tool { background: #5bc76d; }
+  .cc-dot-assistant { background: #f0eee8; }
+  .cc-dot-memory { background: #5bc76d; }
+
+  .cc-event-header {
+    color: rgba(255, 255, 255, 0.97);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .cc-event-header .cc-dim {
+    color: rgba(255, 255, 255, 0.56);
+    font-weight: 500;
+  }
+
+  .cc-event-lines {
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: left;
+  }
+
+  .cc-event-line,
+  .cc-assistant-line,
+  .cc-diff-line {
+    white-space: pre-wrap;
+    text-align: left;
+  }
+
+  .cc-event-line + .cc-event-line,
+  .cc-assistant-line + .cc-assistant-line,
+  .cc-diff-line + .cc-diff-line {
+    margin-top: 2px;
+  }
+
+  .cc-event-line .cc-branch,
+  .cc-assistant-line .cc-branch,
+  .cc-inline-muted {
+    color: rgba(255, 255, 255, 0.38);
+  }
+
+  .cc-link {
+    color: #aab2ff;
+  }
+
+  .cc-orange {
+    color: var(--accent-strong);
+  }
+
+  .cc-green {
+    color: #64d97c;
+  }
+
+  .cc-warning {
+    color: #ffcc68;
+  }
+
+  .cc-diff {
+    margin-top: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #111214;
+    text-align: left;
+  }
+
+  .cc-diff-line {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    padding: 3px 10px;
+  }
+
+  .cc-diff-line-remove {
+    background: rgba(133, 34, 46, 0.34);
+  }
+
+  .cc-diff-line-add {
+    background: rgba(20, 104, 49, 0.35);
+  }
+
+  .cc-diff-line-neutral {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .cc-diff-line > span:first-child {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .cc-diff-line > span:last-child {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .cc-statusbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 26px;
+    padding: 0 18px 4px;
+    color: var(--accent-strong);
+    font-family: 'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 12px;
+    text-align: left;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .cc-status-text {
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .cc-status-word {
+    color: var(--accent-strong);
+  }
+
+  .cc-status-meta {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .cc-statusbar-hidden {
+    opacity: 0;
+    transform: translateY(4px);
+    visibility: hidden;
+  }
+
+  .cc-status-icon {
+    display: inline-block;
+    transform-origin: 50% 50%;
+    animation: cc-thinking-star 1s steps(8, end) infinite;
+  }
+
+  @keyframes cc-thinking-star {
+    0% { transform: rotate(0deg) scale(0.82); opacity: 0.68; }
+    25% { transform: rotate(45deg) scale(1); opacity: 1; }
+    50% { transform: rotate(90deg) scale(0.88); opacity: 0.76; }
+    75% { transform: rotate(135deg) scale(1); opacity: 1; }
+    100% { transform: rotate(180deg) scale(0.82); opacity: 0.68; }
+  }
+
+  .cc-input-shell {
+    height: 78px;
+    padding: 8px 18px 0;
+    background: #020202;
+  }
+
+  .cc-inputbar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 48px;
+    padding: 11px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #060606;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 13px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .cc-input-chevron {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 15px;
+  }
+
+  .cc-input-line {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+    padding-top: 1px;
+    max-height: calc(1.45em * 2 + 2px);
+    overflow: hidden;
+  }
+
+  .cc-input-text {
+    white-space: inherit;
+    overflow-wrap: inherit;
+  }
+
+  .cc-mode-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 18px 18px;
+    background: #020202;
+    color: rgba(255, 255, 255, 0.46);
+    font-family: 'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .cc-mode-line .cc-mode-active {
+    color: #a98af8;
+  }
+
+  @media (max-width: 960px) {
+    .cc-viewport {
+      height: 590px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cc-shell {
+      border-radius: 16px;
+    }
+
+    .cc-titlebar {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .cc-window-title {
+      justify-self: start;
+      padding-left: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cc-viewport {
+      height: 500px;
+    }
+
+    .cc-output {
+      padding: 16px 14px 8px;
+      font-size: 12px;
+    }
+
+    .cc-home-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cc-home-right {
+      border-left: none;
+      border-top: 1px solid rgba(222, 148, 110, 0.5);
+    }
+
+    .cc-statusbar,
+    .cc-input-shell,
+    .cc-mode-line {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cc-viewport {
+      height: 430px;
+    }
+
+    .cc-replay-btn {
+      padding: 7px 9px;
+      font-size: 10px;
+    }
+
+    .cc-window-title {
+      font-size: 12px;
+    }
+
+    .cc-output {
+      font-size: 11px;
+    }
+
+    .cc-inputbar {
+      min-height: 44px;
+      font-size: 12px;
+    }
+
+    .cc-mode-line {
+      display: block;
+      font-size: 11px;
+    }
+  }
+</style>
+
+<script>
+  import { initTerminalAnimation } from '../scripts/terminal-animation.ts';
+
+  const wrapper = document.getElementById('terminal-wrapper');
+  const replayBtn = document.getElementById('replay-btn');
+
+  if (wrapper instanceof HTMLElement && replayBtn instanceof HTMLButtonElement) {
+    let hasStarted = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasStarted) {
+            hasStarted = true;
+            observer.disconnect();
+            initTerminalAnimation(wrapper);
+          }
+        });
+      },
+      { threshold: 0.28 }
+    );
+
+    observer.observe(wrapper);
+
+    replayBtn.addEventListener('click', () => {
+      replayBtn.style.opacity = '0';
+      replayBtn.style.pointerEvents = 'none';
+      initTerminalAnimation(wrapper);
+    });
+  }
+</script>

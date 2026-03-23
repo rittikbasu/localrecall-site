@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StarField from '../components/StarField.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Features from '../components/Features.astro';
+import Waitlist from '../components/Waitlist.astro';
+import Footer from '../components/Footer.astro';
+
+export const prerender = true;
+---
+
+<Layout>
+  <!-- Background -->
+  <StarField />
+
+  <!-- Fixed nav -->
+  <Navbar />
+
+  <!-- Main content -->
+  <main class="relative z-10">
+    <Hero />
+
+    <!-- Gradient divider -->
+    <div class="mx-auto h-px max-w-[800px] bg-[linear-gradient(90deg,transparent,rgba(201,123,86,0.18),transparent)]"></div>
+
+    <HowItWorks />
+
+    <!-- Gradient divider -->
+    <div class="mx-auto h-px max-w-[800px] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent)]"></div>
+
+    <Features />
+
+    <!-- Gradient divider -->
+    <div class="mx-auto h-px max-w-[800px] bg-[linear-gradient(90deg,transparent,rgba(201,123,86,0.12),transparent)]"></div>
+
+    <Waitlist />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  import { initScrollAnimations } from '../scripts/scroll-animations.ts';
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  initScrollAnimations();
+</script>
