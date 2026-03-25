@@ -70,7 +70,8 @@ interface TokenProfile {
 
 interface RunStatusState {
   startedAt: number;
-  tokens: number;
+  preciseTokens: number;
+  displayTokens: number;
   wordIndex: number;
   profile: TokenProfile;
   tokenIntervalId: number | null;
@@ -90,6 +91,7 @@ interface AnimationContext {
   cleanup: CleanupState;
   reducedMotion: boolean;
   compact: boolean;
+  mobile: boolean;
   runStatus: RunStatusState | null;
 }
 
@@ -205,13 +207,17 @@ function renderRunStatus(ctx: AnimationContext): void {
 
   const elapsedSeconds = Math.max(1, Math.round((Date.now() - ctx.runStatus.startedAt) / 1000));
   const word = THINKING_WORDS[ctx.runStatus.wordIndex] ?? THINKING_WORDS[0];
-  ctx.statusText.innerHTML = `<span class="cc-status-word">${word}</span><span class="cc-status-meta">(${elapsedSeconds}s · ${ctx.runStatus.tokens} tokens · esc to interrupt)</span>`;
+  const meta = ctx.mobile
+    ? `(${elapsedSeconds}s · ${ctx.runStatus.displayTokens} tokens)`
+    : `(${elapsedSeconds}s · ${ctx.runStatus.displayTokens} tokens · esc to interrupt)`;
+  ctx.statusText.innerHTML = `<span class="cc-status-word">${word}</span><span class="cc-status-meta">${meta}</span>`;
 }
 
 function startRunStatus(ctx: AnimationContext, initialScene: Scene): void {
   ctx.runStatus = {
     startedAt: Date.now(),
-    tokens: 0,
+    preciseTokens: 0,
+    displayTokens: 0,
     wordIndex: 0,
     profile: profileForScene(initialScene),
     tokenIntervalId: null,
@@ -226,15 +232,28 @@ function startRunStatus(ctx: AnimationContext, initialScene: Scene): void {
       return;
     }
 
+    const now = Date.now();
+    const deltaSeconds = 0.08;
     const { min, max, burstChance, burstMin, burstMax } = ctx.runStatus.profile;
-    let increment = randomInt(min, max);
-    if (Math.random() < burstChance) {
+    const rate = randomInt(min, max);
+    let increment = rate * deltaSeconds;
+    if (Math.random() < burstChance * deltaSeconds) {
       increment += randomInt(burstMin, burstMax);
     }
 
-    ctx.runStatus.tokens += increment;
-    renderRunStatus(ctx);
-  }, 1000);
+    ctx.runStatus.preciseTokens += increment;
+    const nextDisplay = Math.floor(ctx.runStatus.preciseTokens);
+
+    if (nextDisplay !== ctx.runStatus.displayTokens) {
+      ctx.runStatus.displayTokens = nextDisplay;
+      renderRunStatus(ctx);
+      return;
+    }
+
+    if (Math.round((now - ctx.runStatus.startedAt) / 1000) !== Math.round((now - 80 - ctx.runStatus.startedAt) / 1000)) {
+      renderRunStatus(ctx);
+    }
+  }, 80);
 
   ctx.runStatus.wordIntervalId = registerInterval(ctx.cleanup, () => {
     if (!ctx.runStatus || ctx.cleanup.cancelled) {
@@ -247,21 +266,12 @@ function startRunStatus(ctx: AnimationContext, initialScene: Scene): void {
       return;
     }
 
-    void gsap.to(ctx.statusText, {
-      opacity: 0,
-      y: -2,
-      duration: 0.12,
-      ease: 'power1.in',
-      overwrite: true,
-      onComplete: () => {
-        renderRunStatus(ctx);
-        void gsap.fromTo(
-          ctx.statusText,
-          { opacity: 0, y: 3 },
-          { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', overwrite: true }
-        );
-      },
-    });
+    renderRunStatus(ctx);
+    void gsap.fromTo(
+      ctx.statusText,
+      { opacity: 0.72, y: 1 },
+      { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out', overwrite: true }
+    );
   }, ctx.reducedMotion ? 999999 : 2400);
 }
 
@@ -484,7 +494,7 @@ async function renderHome(scene: HomeScene, ctx: AnimationContext): Promise<void
   ctx.viewport.scrollTop = 0;
   ctx.inputText.textContent = '';
   ctx.cursor.classList.remove('hidden');
-  ctx.modeLine.innerHTML = '<span class="cc-inline-muted">i for bash mode · / for commands · tab to undo</span> <span class="cc-inline-muted">\\↵ for newline</span>';
+  ctx.modeLine.innerHTML = '<span class="cc-mode-content"><span class="cc-mode-prefix">▸▸</span><span class="cc-mode-copy">accept edits on</span><span class="cc-mode-hint">(shift+tab to cycle)</span></span>';
   await wait(ctx.cleanup, scene.holdMs);
 }
 
@@ -613,6 +623,7 @@ export async function initTerminalAnimation(containerEl: HTMLElement): Promise<v
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const compact = window.matchMedia('(max-width: 720px)').matches;
+  const mobile = window.matchMedia('(max-width: 560px)').matches;
   const staticHome = output.querySelector<HTMLElement>('.cc-home');
   const preservedHome = staticHome?.cloneNode(true) as HTMLElement | undefined;
 
@@ -642,6 +653,7 @@ export async function initTerminalAnimation(containerEl: HTMLElement): Promise<v
     cleanup,
     reducedMotion,
     compact,
+    mobile,
     runStatus: null,
   };
 
