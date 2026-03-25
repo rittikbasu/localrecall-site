@@ -3,8 +3,8 @@
 
 <nav class="site-nav">
   <div class="site-nav-inner">
-    <a class="site-nav-brand" href="/">
-      <img src="/clawd.png" alt="LocalRecall mascot" />
+    <a class="site-nav-brand" href="/" aria-label="LocalRecall home">
+      <img src="/localrecall-logo.png" alt="" aria-hidden="true" />
       <span>LocalRecall</span>
     </a>
 
@@ -15,10 +15,11 @@
         target="_blank"
         rel="noopener noreferrer"
       >
-        GitHub
+        <svg class="site-nav-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.589 2 12.248c0 4.527 2.865 8.367 6.839 9.723.5.096.682-.221.682-.493 0-.244-.009-.891-.014-1.749-2.782.617-3.369-1.38-3.369-1.38-.455-1.178-1.11-1.492-1.11-1.492-.908-.635.069-.622.069-.622 1.004.072 1.532 1.054 1.532 1.054.892 1.563 2.341 1.111 2.91.849.091-.663.349-1.111.636-1.366-2.221-.259-4.555-1.139-4.555-5.071 0-1.12.389-2.036 1.029-2.754-.103-.259-.446-1.302.098-2.714 0 0 .839-.276 2.75 1.052A9.348 9.348 0 0 1 12 6.836a9.31 9.31 0 0 1 2.505.349c1.909-1.328 2.746-1.052 2.746-1.052.546 1.412.203 2.455.1 2.714.641.718 1.028 1.634 1.028 2.754 0 3.942-2.338 4.809-4.566 5.062.359.319.678.947.678 1.909 0 1.378-.012 2.489-.012 2.828 0 .274.18.594.688.492C19.138 20.611 22 16.772 22 12.248 22 6.589 17.523 2 12 2Z" />
+        </svg>
+        <span>GitHub</span>
       </a>
-
-      <a class="site-nav-cta" href="#waitlist">Join waitlist</a>
     </div>
   </div>
 </nav>
@@ -34,24 +35,25 @@
   }
 
   .site-nav-inner {
-    max-width: 1160px;
-    margin: 20px auto 0;
-    padding: 0 24px;
+    max-width: 1140px;
+    margin: 24px auto 0;
+    padding: 0 30px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
   .site-nav-brand,
-  .site-nav-link,
-  .site-nav-cta {
+  .site-nav-link {
     pointer-events: auto;
   }
 
   .site-nav-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
+    min-width: 0;
     text-decoration: none;
     color: inherit;
   }
@@ -60,78 +62,82 @@
     width: 24px;
     height: 24px;
     object-fit: contain;
+    opacity: 0.98;
   }
 
   .site-nav-brand span {
-    color: rgba(255, 255, 255, 0.94);
-    font-size: 15px;
+    color: rgba(255, 255, 255, 0.96);
+    font-size: 21px;
     font-weight: 620;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.045em;
+    line-height: 1;
   }
 
   .site-nav-actions {
     display: flex;
     align-items: center;
     gap: 20px;
+    flex-shrink: 0;
   }
 
   .site-nav-link {
-    color: rgba(244, 241, 235, 0.6);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(244, 241, 235, 0.72);
     text-decoration: none;
-    font-size: 14px;
-    transition: color 180ms ease;
+    font-size: 17px;
+    font-weight: 540;
+    letter-spacing: -0.02em;
+    transition:
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .site-nav-link-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
   }
 
   .site-nav-link:hover {
-    color: rgba(244, 241, 235, 0.92);
-  }
-
-  .site-nav-cta {
-    display: inline-flex;
-    align-items: center;
-    min-height: 42px;
-    padding: 0 20px;
-    border-radius: 999px;
-    text-decoration: none;
-    background: rgba(244, 241, 235, 0.95);
-    color: #111113;
-    font-size: 14px;
-    font-weight: 700;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-    transition:
-      transform 180ms ease,
-      box-shadow 180ms ease,
-      background 180ms ease;
-  }
-
-  .site-nav-cta:hover {
+    color: rgba(244, 241, 235, 0.94);
     transform: translateY(-1px);
-    background: #fff;
-    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
   }
 
   @media (max-width: 640px) {
     .site-nav-inner {
-      margin-top: 14px;
-      padding: 0 18px;
+      margin-top: calc(env(safe-area-inset-top, 0px) + 14px);
+      max-width: none;
+      width: 100%;
+      padding: 0 16px;
+    }
+
+    .site-nav-brand {
+      gap: 7px;
+    }
+
+    .site-nav-brand img {
+      width: 20px;
+      height: 20px;
     }
 
     .site-nav-brand span {
-      font-size: 14px;
-    }
-
-    .site-nav-actions {
-      gap: 14px;
+      white-space: nowrap;
+      font-size: 16px;
+      font-weight: 620;
+      letter-spacing: -0.035em;
     }
 
     .site-nav-link {
-      font-size: 13px;
+      font-size: 14px;
+      gap: 6px;
+      font-weight: 530;
     }
 
-    .site-nav-cta {
-      min-height: 38px;
-      padding: 0 16px;
-      font-size: 13px;
+    .site-nav-link-icon {
+      width: 14px;
+      height: 14px;
     }
   }
 </style>
