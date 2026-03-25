@@ -1,6 +1,6 @@
 ---
-import Terminal from './Terminal.astro';
-import WaitlistForm from './WaitlistForm.astro';
+import Terminal from "./Terminal.astro";
+import WaitlistForm from "./WaitlistForm.astro";
 ---
 
 <section class="hero-shell">
@@ -12,7 +12,7 @@ import WaitlistForm from './WaitlistForm.astro';
 
     <h1 id="hero-headline" class="hero-headline">
       Your coding agent<br />
-      forgets everything<span class="hero-accent">.</span>
+      forgets everything
     </h1>
 
     <p id="hero-sub" class="hero-sub">
@@ -21,11 +21,6 @@ import WaitlistForm from './WaitlistForm.astro';
     </p>
 
     <div id="hero-waitlist-panel" class="hero-waitlist-panel">
-      <div class="hero-waitlist-copy">
-        <span class="hero-waitlist-label">Join the waitlist</span>
-        <span class="hero-waitlist-note">Launch updates only.</span>
-      </div>
-
       <WaitlistForm
         formClass="hero-waitlist-form"
         wrapperClass="hero-waitlist-rail"
@@ -38,28 +33,48 @@ import WaitlistForm from './WaitlistForm.astro';
         successText="You're on the list."
         successBehavior="inline"
       />
+
+      <div class="hero-waitlist-copy">
+        <!-- <span class="hero-waitlist-label">Join the waitlist</span>
+        <span class="hero-waitlist-separator" aria-hidden="true">•</span> -->
+        <span class="hero-waitlist-note">Launch updates only. No spam.</span>
+      </div>
     </div>
   </div>
 
-  <a id="hero-scroll-cue" class="hero-scroll-cue" href="#hero-demo">
-    <span class="hero-scroll-text">Scroll</span>
-    <span class="hero-scroll-arrow" aria-hidden="true">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-        <path d="M3 5.25 7 9.25 11 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <a
+    id="hero-scroll-cue"
+    class="hero-scroll-cue"
+    href="#hero-demo"
+    aria-label="Scroll to next section"
+  >
+    <span class="hero-scroll-text">See it work</span>
+    <span class="hero-scroll-mouse" aria-hidden="true">
+      <svg viewBox="0 0 19 30" fill="none">
+        <path
+          class="hero-scroll-mouse-shell"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M16.875 20.625V9.375C16.875 7.38588 16.0848 5.47822 14.6783 4.0717C13.2718 2.66518 11.3641 1.875 9.375 1.875C7.38588 1.875 5.47822 2.66518 4.0717 4.0717C2.66518 5.47822 1.875 7.38588 1.875 9.375V20.625C1.875 22.6141 2.66518 24.5218 4.0717 25.9283C5.47822 27.3348 7.38588 28.125 9.375 28.125C11.3641 28.125 13.2718 27.3348 14.6783 25.9283C16.0848 24.5218 16.875 22.6141 16.875 20.625ZM9.375 0C6.8886 0 4.50403 0.98772 2.74587 2.74587C0.98772 4.50403 0 6.8886 0 9.375V20.625C0 23.1114 0.98772 25.496 2.74587 27.2541C4.50403 29.0123 6.8886 30 9.375 30C11.8614 30 14.246 29.0123 16.0041 27.2541C17.7623 25.496 18.75 23.1114 18.75 20.625V9.375C18.75 6.8886 17.7623 4.50403 16.0041 2.74587C14.246 0.98772 11.8614 0 9.375 0Z"
+        />
+        <path
+          class="hero-scroll-mouse-wheel"
+          d="M10.0379 7.39959C9.8621 7.22377 9.62364 7.125 9.375 7.125C9.12636 7.125 8.8879 7.22377 8.71209 7.39959C8.53627 7.5754 8.4375 7.81386 8.4375 8.0625V11.8125C8.4375 12.0611 8.53627 12.2996 8.71209 12.4754C8.8879 12.6512 9.12636 12.75 9.375 12.75C9.62364 12.75 9.8621 12.6512 10.0379 12.4754C10.2137 12.2996 10.3125 12.0611 10.3125 11.8125V8.0625C10.3125 7.81386 10.2137 7.5754 10.0379 7.39959Z"
+        />
       </svg>
     </span>
   </a>
 </section>
 
-<section id="hero-demo" class="hero-demo-section" aria-labelledby="hero-demo-title">
+<section
+  id="hero-demo"
+  class="hero-demo-section"
+  aria-labelledby="hero-demo-title"
+>
   <div class="hero-demo-copy">
-    <p class="hero-demo-kicker">Live Claude Code demo</p>
     <h2 id="hero-demo-title" class="hero-demo-title">
-      Watch it recover context before wasting steps.
+      Watch it recover context before wasting time and tokens.
     </h2>
-    <p class="hero-demo-description">
-      LocalRecall brings back workflow rules, project constraints, and previous pitfalls exactly when the agent needs them.
-    </p>
   </div>
 
   <div id="hero-terminal" class="hero-terminal-wrap">
@@ -76,14 +91,17 @@ import WaitlistForm from './WaitlistForm.astro';
     max-width: 1180px;
     margin: 0 auto;
     display: grid;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 1fr;
     align-items: center;
   }
 
   .hero-copy-wrap {
     max-width: 920px;
-    margin: 0 auto 11vh;
+    margin: 0 auto;
     text-align: center;
+    display: grid;
+    justify-items: center;
+    transform: translateY(-4.5vh);
   }
 
   .hero-badge {
@@ -115,11 +133,11 @@ import WaitlistForm from './WaitlistForm.astro';
     margin: 22px auto 16px;
     max-width: 920px;
     color: var(--text-primary);
-    font-family: 'Open Sans', 'Manrope Variable', sans-serif;
+    font-family: "Fustat", "Open Sans", "Manrope Variable", sans-serif;
     font-size: clamp(3rem, 6.1vw, 5.2rem);
     font-weight: 700;
-    letter-spacing: -0.065em;
-    line-height: 0.96;
+    letter-spacing: -0.05em;
+    line-height: 1.03;
     text-wrap: balance;
   }
 
@@ -139,12 +157,24 @@ import WaitlistForm from './WaitlistForm.astro';
 
   .hero-waitlist-panel {
     opacity: 0;
-    margin: 26px auto 0;
+    margin: 24px auto 0;
     width: min(100%, 560px);
     display: grid;
-    gap: 10px;
+    gap: 6px;
     text-align: center;
-    transition: transform 220ms ease, opacity 220ms ease;
+    transition:
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+
+  .hero-waitlist-panel > [data-waitlist-root] {
+    width: 100%;
+    display: grid;
+    gap: 6px;
+  }
+
+  .hero-waitlist-panel [data-waitlist-status] {
+    order: -1;
   }
 
   .hero-waitlist-panel:hover {
@@ -156,6 +186,7 @@ import WaitlistForm from './WaitlistForm.astro';
     gap: 10px;
     justify-content: center;
     align-items: center;
+    margin-top: 1px;
   }
 
   .hero-waitlist-label {
@@ -165,13 +196,20 @@ import WaitlistForm from './WaitlistForm.astro';
     letter-spacing: -0.02em;
   }
 
+  .hero-waitlist-separator {
+    color: rgba(244, 241, 235, 0.3);
+    font-size: 14px;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+
   .hero-waitlist-note {
     color: rgba(244, 241, 235, 0.42);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .hero-waitlist-form {
-    margin-top: 2px;
+    margin-top: 0;
   }
 
   .hero-waitlist-rail {
@@ -184,14 +222,21 @@ import WaitlistForm from './WaitlistForm.astro';
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.075);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.024), rgba(255, 255, 255, 0.012)),
-      rgba(8, 8, 9, 0.56);
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.032),
+        rgba(255, 255, 255, 0.014)
+      ),
+      rgba(10, 10, 11, 0.42);
     box-shadow:
       0 20px 44px rgba(0, 0, 0, 0.18),
       0 1px 0 rgba(255, 255, 255, 0.045) inset;
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
     transition:
       border-color 180ms ease,
       box-shadow 180ms ease,
+      background 180ms ease,
       transform 180ms ease;
   }
 
@@ -200,6 +245,13 @@ import WaitlistForm from './WaitlistForm.astro';
     box-shadow:
       0 24px 52px rgba(0, 0, 0, 0.2),
       0 0 0 4px rgba(201, 123, 86, 0.05);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.04),
+        rgba(255, 255, 255, 0.016)
+      ),
+      rgba(10, 10, 11, 0.48);
     transform: translateY(-1px);
   }
 
@@ -245,10 +297,10 @@ import WaitlistForm from './WaitlistForm.astro';
   }
 
   .hero-waitlist-status {
-    min-height: 18px;
+    min-height: 16px;
     color: rgba(244, 241, 235, 0.48);
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.2;
     text-align: center;
   }
 
@@ -262,38 +314,99 @@ import WaitlistForm from './WaitlistForm.astro';
 
   .hero-scroll-cue {
     opacity: 0;
-    margin: 0 auto;
-    display: inline-flex;
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    margin: 0;
+    display: flex;
+    width: fit-content;
     flex-direction: column;
     align-items: center;
-    gap: 9px;
-    color: rgba(244, 241, 235, 0.46);
+    gap: 7px;
+    padding: 6px 8px 2px;
+    color: rgba(244, 241, 235, 0.72);
     text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    transition: color 180ms ease, transform 180ms ease;
+    --hero-cue-duration: 1.6s;
+    transform: translateX(-50%);
+    transition: color 180ms ease;
   }
 
   .hero-scroll-cue:hover {
-    color: rgba(244, 241, 235, 0.78);
-    transform: translateY(-1px);
+    --hero-cue-duration: 1.2s;
+    color: rgba(244, 241, 235, 0.96);
   }
 
   .hero-scroll-text {
+    color: rgba(244, 241, 235, 0.56);
+    font-size: 11px;
+    font-weight: 560;
+    letter-spacing: 0.12em;
     line-height: 1;
+    text-transform: uppercase;
+    transition: color 180ms ease;
   }
 
-  .hero-scroll-arrow {
+  .hero-scroll-cue:hover .hero-scroll-text {
+    color: rgba(244, 241, 235, 0.82);
+  }
+
+  .hero-scroll-mouse {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.02);
-    animation: hero-scroll-drift 1.8s ease-in-out infinite;
+    width: 18px;
+    height: 30px;
+  }
+
+  .hero-scroll-mouse svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-scroll-mouse-shell {
+    fill: rgba(244, 241, 235, 0.66);
+  }
+
+  .hero-scroll-mouse-wheel {
+    fill: rgba(244, 241, 235, 0.78);
+    transform-origin: center;
+    animation: hero-scroll-wheel var(--hero-cue-duration) ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .hero-scroll-cue:hover .hero-scroll-mouse-wheel {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.12));
+  }
+
+  .hero-scroll-cue.is-clicking {
+    pointer-events: none;
+  }
+
+  .hero-scroll-cue.is-clicking .hero-scroll-mouse-wheel {
+    animation-play-state: paused;
+  }
+
+  @keyframes hero-scroll-wheel {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    82% {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll-mouse-wheel {
+      animation: none;
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .hero-demo-section {
@@ -301,13 +414,18 @@ import WaitlistForm from './WaitlistForm.astro';
     z-index: 10;
     max-width: 1220px;
     margin: 0 auto;
-    padding: 38px 24px 84px;
+    min-height: 100svh;
+    padding: 112px 24px 52px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    row-gap: 22px;
   }
 
   .hero-demo-copy {
     text-align: center;
     max-width: 700px;
-    margin: 0 auto 34px;
+    margin: 0;
   }
 
   .hero-demo-kicker {
@@ -339,6 +457,7 @@ import WaitlistForm from './WaitlistForm.astro';
   .hero-terminal-wrap {
     opacity: 0;
     max-width: 1020px;
+    width: min(100%, 1020px);
     margin: 0 auto;
     transform: translateY(30px) scale(0.985);
     filter: blur(10px);
@@ -346,9 +465,9 @@ import WaitlistForm from './WaitlistForm.astro';
 
   @media (max-width: 900px) {
     .hero-shell {
-      min-height: auto;
-      padding-top: 118px;
-      padding-bottom: 28px;
+      min-height: 100svh;
+      padding-top: 112px;
+      padding-bottom: 36px;
     }
 
     .hero-headline {
@@ -357,34 +476,61 @@ import WaitlistForm from './WaitlistForm.astro';
     }
 
     .hero-demo-section {
-      padding-top: 20px;
+      min-height: 100svh;
+      padding: 110px 24px 52px;
+      row-gap: 20px;
+    }
+
+    .hero-copy-wrap {
+      transform: none;
     }
   }
 
   @media (max-width: 600px) {
     .hero-shell {
-      padding: 110px 20px 26px;
+      min-height: 100svh;
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 28px)
+        20px
+        calc(env(safe-area-inset-bottom, 0px) + 28px);
+      place-items: center;
     }
 
     .hero-badge {
-      font-size: 11px;
+      gap: 7px;
+      padding: 6px 13px;
+      font-size: 10px;
+      letter-spacing: 0.045em;
     }
 
     .hero-headline {
-      font-size: clamp(2.75rem, 14vw, 4.4rem);
-      letter-spacing: -0.07em;
+      max-width: 360px;
+      margin-top: 18px;
+      margin-bottom: 14px;
+      font-size: 2.7rem;
+      letter-spacing: -0.04em;
+      line-height: 1.01;
     }
 
     .hero-sub {
-      font-size: 0.98rem;
+      max-width: 330px;
+      font-size: 0.92rem;
+      line-height: 1.46;
     }
 
     .hero-copy-wrap {
-      margin-bottom: 5vh;
+      max-width: 100%;
+      width: 100%;
+      align-self: center;
+      justify-self: center;
+      transform: translateY(-5.5vh);
     }
 
     .hero-waitlist-panel {
       width: 100%;
+      max-width: 360px;
+      margin-top: 18px;
+      gap: 5px;
     }
 
     .hero-waitlist-note {
@@ -393,83 +539,153 @@ import WaitlistForm from './WaitlistForm.astro';
 
     .hero-waitlist-rail {
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: 7px;
       min-height: unset;
-      padding: 8px;
+      padding: 7px;
       border-radius: 18px;
     }
 
     .hero-waitlist-input {
-      height: 46px;
+      height: 44px;
       padding: 0 14px;
       font-size: 14px;
     }
 
     .hero-waitlist-btn {
       width: 100%;
-      height: 48px;
+      height: 46px;
+      border-radius: 14px;
+    }
+
+    .hero-waitlist-copy {
+      margin-top: 0;
+    }
+
+    .hero-waitlist-status {
+      min-height: 14px;
+      font-size: 11px;
     }
 
     .hero-scroll-cue {
-      font-size: 11px;
+      gap: 8px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      padding-top: 0;
+    }
+
+    .hero-scroll-text {
+      font-size: 10px;
       letter-spacing: 0.1em;
     }
 
+    .hero-scroll-mouse {
+      width: 17px;
+      height: 28px;
+    }
+
+    .hero-demo-section {
+      min-height: 100svh;
+      height: 100svh;
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 82px)
+        16px
+        calc(env(safe-area-inset-bottom, 0px) + 18px);
+      grid-template-rows: auto minmax(0, 1fr);
+      align-content: stretch;
+      align-items: stretch;
+      row-gap: 8px;
+    }
+
     .hero-demo-copy {
-      margin-bottom: 24px;
+      max-width: 320px;
+      margin-bottom: 0;
+    }
+
+    .hero-demo-title {
+      font-size: 2rem;
+      line-height: 1.03;
+      letter-spacing: -0.048em;
+    }
+
+    .hero-terminal-wrap {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      min-height: 0;
+      align-self: stretch;
+      display: flex;
     }
   }
 </style>
 
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
 
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.set(['#hero-badge', '#hero-headline', '#hero-sub', '#hero-waitlist-panel', '#hero-scroll-cue', '#hero-terminal'], {
-    y: 24,
-    opacity: 0,
-  });
+  gsap.set(
+    [
+      "#hero-badge",
+      "#hero-headline",
+      "#hero-sub",
+      "#hero-waitlist-panel",
+      "#hero-scroll-cue",
+      "#hero-terminal",
+    ],
+    {
+      y: 24,
+      opacity: 0,
+    },
+  );
 
   const heroTl = gsap.timeline({ delay: 0.12 });
   heroTl
-    .to('#hero-badge', { opacity: 1, y: 0, duration: 0.46, ease: 'power2.out' })
-    .to('#hero-headline', { opacity: 1, y: 0, duration: 0.62, ease: 'power2.out' }, '-=0.2')
-    .to('#hero-sub', { opacity: 1, y: 0, duration: 0.46, ease: 'power2.out' }, '-=0.28')
-    .to('#hero-waitlist-panel', { opacity: 1, y: 0, duration: 0.54, ease: 'power2.out' }, '-=0.24')
-    .to('#hero-scroll-cue', { opacity: 1, y: 0, duration: 0.42, ease: 'power2.out' }, '-=0.16');
-
-  heroTl.add(() => {
-    gsap.to('#hero-badge', {
-      y: -4,
-      duration: 2.2,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-    });
-  });
+    .to("#hero-badge", { opacity: 1, y: 0, duration: 0.46, ease: "power2.out" })
+    .to(
+      "#hero-headline",
+      { opacity: 1, y: 0, duration: 0.62, ease: "power2.out" },
+      "-=0.2",
+    )
+    .to(
+      "#hero-sub",
+      { opacity: 1, y: 0, duration: 0.46, ease: "power2.out" },
+      "-=0.28",
+    )
+    .to(
+      "#hero-waitlist-panel",
+      { opacity: 1, y: 0, duration: 0.54, ease: "power2.out" },
+      "-=0.24",
+    )
+    .to(
+      "#hero-scroll-cue",
+      { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" },
+      "-=0.16",
+    );
 
   ScrollTrigger.create({
-    trigger: '#hero-demo',
-    start: 'top 76%',
+    trigger: "#hero-demo",
+    start: "top 76%",
     once: true,
     onEnter: () => {
-      gsap.to('#hero-terminal', {
+      gsap.to("#hero-terminal", {
         opacity: 1,
         y: 0,
         scale: 1,
-        filter: 'blur(0px)',
+        filter: "blur(0px)",
         duration: 0.82,
-        ease: 'power2.out',
+        ease: "power2.out",
       });
     },
   });
 
-  const demoEl = document.getElementById('hero-demo');
+  const demoEl = document.getElementById("hero-demo");
+  const scrollCue = document.getElementById("hero-scroll-cue");
   let heroSnapped = false;
+  let scrollCueLocked = false;
   let touchStartY = 0;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   const snapToDemo = () => {
     if (heroSnapped || reducedMotion || !demoEl) {
@@ -478,12 +694,13 @@ import WaitlistForm from './WaitlistForm.astro';
 
     heroSnapped = true;
     demoEl.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
+      behavior: "smooth",
+      block: "start",
     });
   };
 
-  const shouldSnap = () => window.scrollY < Math.max(140, window.innerHeight * 0.18);
+  const shouldSnap = () =>
+    window.scrollY < Math.max(140, window.innerHeight * 0.18);
 
   const onWheel = (event: WheelEvent) => {
     if (event.deltaY <= 8 || !shouldSnap()) {
@@ -492,7 +709,7 @@ import WaitlistForm from './WaitlistForm.astro';
 
     event.preventDefault();
     snapToDemo();
-    window.removeEventListener('wheel', onWheel);
+    window.removeEventListener("wheel", onWheel);
   };
 
   const onTouchStart = (event: TouchEvent) => {
@@ -507,11 +724,52 @@ import WaitlistForm from './WaitlistForm.astro';
 
     event.preventDefault();
     snapToDemo();
-    window.removeEventListener('touchmove', onTouchMove);
+    window.removeEventListener("touchmove", onTouchMove);
   };
 
-  window.addEventListener('wheel', onWheel, { passive: false });
-  window.addEventListener('touchstart', onTouchStart, { passive: true });
-  window.addEventListener('touchmove', onTouchMove, { passive: false });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: false });
 
+  scrollCue?.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    if (!demoEl || scrollCueLocked) {
+      return;
+    }
+
+    scrollCueLocked = true;
+
+    const resetCue = () => {
+      scrollCueLocked = false;
+      scrollCue.classList.remove("is-clicking");
+    };
+
+    if (reducedMotion) {
+      demoEl.scrollIntoView({ behavior: "auto", block: "start" });
+      window.setTimeout(resetCue, 80);
+      return;
+    }
+
+    scrollCue.classList.add("is-clicking");
+
+    gsap.to(scrollCue, {
+      y: 4,
+      opacity: 0.7,
+      duration: 0.16,
+      ease: "power2.out",
+      onComplete: () => {
+        demoEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.setTimeout(() => {
+          gsap.to(scrollCue, {
+            y: 0,
+            opacity: 1,
+            duration: 0.24,
+            ease: "power2.out",
+            onComplete: resetCue,
+          });
+        }, 420);
+      },
+    });
+  });
 </script>
