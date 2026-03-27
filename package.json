@@ -13,11 +13,9 @@
   },
   "dependencies": {
     "@astrojs/vercel": "^10.0.2",
-    "@fontsource-variable/manrope": "^5.2.8",
     "@fontsource/eb-garamond": "^5.2.7",
     "@fontsource/fustat": "^5.2.7",
     "@fontsource/jetbrains-mono": "^5.2.8",
-    "@fontsource/open-sans": "^5.2.7",
     "@tailwindcss/vite": "^4.2.2",
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.37.0",
