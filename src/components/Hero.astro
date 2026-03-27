@@ -12,7 +12,7 @@ import WaitlistForm from "./WaitlistForm.astro";
 
     <h1 id="hero-headline" class="hero-headline">
       Your coding agent<br />
-      forgets everything
+      <span class="hero-headline-serif">forgets everything</span>
     </h1>
 
     <p id="hero-sub" class="hero-sub">
@@ -56,11 +56,11 @@ import WaitlistForm from "./WaitlistForm.astro";
           fill-rule="evenodd"
           clip-rule="evenodd"
           d="M16.875 20.625V9.375C16.875 7.38588 16.0848 5.47822 14.6783 4.0717C13.2718 2.66518 11.3641 1.875 9.375 1.875C7.38588 1.875 5.47822 2.66518 4.0717 4.0717C2.66518 5.47822 1.875 7.38588 1.875 9.375V20.625C1.875 22.6141 2.66518 24.5218 4.0717 25.9283C5.47822 27.3348 7.38588 28.125 9.375 28.125C11.3641 28.125 13.2718 27.3348 14.6783 25.9283C16.0848 24.5218 16.875 22.6141 16.875 20.625ZM9.375 0C6.8886 0 4.50403 0.98772 2.74587 2.74587C0.98772 4.50403 0 6.8886 0 9.375V20.625C0 23.1114 0.98772 25.496 2.74587 27.2541C4.50403 29.0123 6.8886 30 9.375 30C11.8614 30 14.246 29.0123 16.0041 27.2541C17.7623 25.496 18.75 23.1114 18.75 20.625V9.375C18.75 6.8886 17.7623 4.50403 16.0041 2.74587C14.246 0.98772 11.8614 0 9.375 0Z"
-        />
+        ></path>
         <path
           class="hero-scroll-mouse-wheel"
           d="M10.0379 7.39959C9.8621 7.22377 9.62364 7.125 9.375 7.125C9.12636 7.125 8.8879 7.22377 8.71209 7.39959C8.53627 7.5754 8.4375 7.81386 8.4375 8.0625V11.8125C8.4375 12.0611 8.53627 12.2996 8.71209 12.4754C8.8879 12.6512 9.12636 12.75 9.375 12.75C9.62364 12.75 9.8621 12.6512 10.0379 12.4754C10.2137 12.2996 10.3125 12.0611 10.3125 11.8125V8.0625C10.3125 7.81386 10.2137 7.5754 10.0379 7.39959Z"
-        />
+        ></path>
       </svg>
     </span>
   </a>
@@ -143,6 +143,15 @@ import WaitlistForm from "./WaitlistForm.astro";
 
   .hero-accent {
     color: var(--accent);
+  }
+
+  .hero-headline-serif {
+    display: inline-block;
+    font-family: "EB Garamond", "Times New Roman", serif;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0em;
+    transform: translateY(-0.02em);
   }
 
   .hero-sub {
@@ -292,8 +301,8 @@ import WaitlistForm from "./WaitlistForm.astro";
 
   .hero-waitlist-btn:hover {
     transform: translateY(-1px);
-    background: #fff;
-    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
   }
 
   .hero-waitlist-status {
@@ -326,13 +335,15 @@ import WaitlistForm from "./WaitlistForm.astro";
     padding: 6px 8px 2px;
     color: rgba(244, 241, 235, 0.72);
     text-decoration: none;
-    --hero-cue-duration: 1.6s;
     transform: translateX(-50%);
-    transition: color 180ms ease;
+    transition:
+      transform 180ms ease,
+      color 180ms ease,
+      opacity 180ms ease;
   }
 
   .hero-scroll-cue:hover {
-    --hero-cue-duration: 1.2s;
+    transform: translateX(-50%) translateY(-1px);
     color: rgba(244, 241, 235, 0.96);
   }
 
@@ -365,48 +376,22 @@ import WaitlistForm from "./WaitlistForm.astro";
 
   .hero-scroll-mouse-shell {
     fill: rgba(244, 241, 235, 0.66);
+    transition: fill 180ms ease, opacity 180ms ease;
   }
 
   .hero-scroll-mouse-wheel {
     fill: rgba(244, 241, 235, 0.78);
-    transform-origin: center;
-    animation: hero-scroll-wheel var(--hero-cue-duration) ease-in-out infinite;
-    will-change: transform, opacity;
+    transition: fill 180ms ease, opacity 180ms ease;
   }
 
+  .hero-scroll-cue:hover .hero-scroll-mouse-shell,
   .hero-scroll-cue:hover .hero-scroll-mouse-wheel {
-    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.12));
+    fill: rgba(244, 241, 235, 0.92);
   }
 
   .hero-scroll-cue.is-clicking {
     pointer-events: none;
-  }
-
-  .hero-scroll-cue.is-clicking .hero-scroll-mouse-wheel {
-    animation-play-state: paused;
-  }
-
-  @keyframes hero-scroll-wheel {
-    0% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    82% {
-      transform: translateY(10px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(10px);
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-scroll-mouse-wheel {
-      animation: none;
-      opacity: 1;
-      transform: translateY(0);
-    }
+    opacity: 0.7;
   }
 
   .hero-demo-section {
@@ -489,9 +474,7 @@ import WaitlistForm from "./WaitlistForm.astro";
   @media (max-width: 600px) {
     .hero-shell {
       min-height: 100svh;
-      padding:
-        calc(env(safe-area-inset-top, 0px) + 28px)
-        20px
+      padding: calc(env(safe-area-inset-top, 0px) + 28px) 20px
         calc(env(safe-area-inset-bottom, 0px) + 28px);
       place-items: center;
     }
@@ -523,7 +506,7 @@ import WaitlistForm from "./WaitlistForm.astro";
       width: 100%;
       align-self: center;
       justify-self: center;
-      transform: translateY(-5.5vh);
+      /* transform: translateY(0vh); */
     }
 
     .hero-waitlist-panel {
@@ -585,9 +568,7 @@ import WaitlistForm from "./WaitlistForm.astro";
     .hero-demo-section {
       min-height: 100svh;
       height: 100svh;
-      padding:
-        calc(env(safe-area-inset-top, 0px) + 82px)
-        16px
+      padding: calc(env(safe-area-inset-top, 0px) + 82px) 16px
         calc(env(safe-area-inset-bottom, 0px) + 18px);
       grid-template-rows: auto minmax(0, 1fr);
       align-content: stretch;
@@ -683,31 +664,217 @@ import WaitlistForm from "./WaitlistForm.astro";
   let heroSnapped = false;
   let scrollCueLocked = false;
   let touchStartY = 0;
+  let snapInProgress = false;
+  let correctionTimers: number[] = [];
+  let snapUnlockTimer: number | null = null;
+  let snapRafId: number | null = null;
+  let snapAnimationToken = 0;
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+  const isIOS =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  const clearSnapTimers = () => {
+    correctionTimers.forEach((timer) => window.clearTimeout(timer));
+    correctionTimers = [];
+
+    if (snapUnlockTimer !== null) {
+      window.clearTimeout(snapUnlockTimer);
+      snapUnlockTimer = null;
+    }
+
+    if (snapRafId !== null) {
+      window.cancelAnimationFrame(snapRafId);
+      snapRafId = null;
+    }
+
+    snapAnimationToken += 1;
+  };
+
+  const queueSnapUnlock = (delay = 560) => {
+    if (snapUnlockTimer !== null) {
+      window.clearTimeout(snapUnlockTimer);
+    }
+
+    snapUnlockTimer = window.setTimeout(() => {
+      snapInProgress = false;
+      snapUnlockTimer = null;
+    }, delay);
+  };
+
+  const getDemoTop = () => {
+    if (!demoEl) {
+      return null;
+    }
+
+    return Math.max(
+      0,
+      Math.round(window.scrollY + demoEl.getBoundingClientRect().top),
+    );
+  };
+
+  const forceAlignTo = (targetY: number, immediate = true) => {
+    const align = () =>
+      window.scrollTo({
+        top: targetY,
+        left: 0,
+        behavior: "auto",
+      });
+
+    if (immediate) {
+      align();
+    }
+
+    const correctionDelays = immediate ? [120, 260, 420] : [360, 520, 700];
+
+    correctionDelays.forEach((delay) => {
+      const timer = window.setTimeout(() => {
+        if (Math.abs(window.scrollY - targetY) > 2) {
+          align();
+        }
+      }, delay);
+      correctionTimers.push(timer);
+    });
+
+    queueSnapUnlock(immediate ? 560 : 760);
+  };
+
+  const animateScrollTo = (
+    targetY: number,
+    duration: number,
+    onComplete: () => void,
+  ) => {
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+
+    if (Math.abs(distance) <= 2 || duration <= 0) {
+      window.scrollTo({ top: targetY, left: 0, behavior: "auto" });
+      onComplete();
+      return;
+    }
+
+    const animationToken = ++snapAnimationToken;
+    let startTime: number | null = null;
+
+    const step = (timestamp: number) => {
+      if (animationToken !== snapAnimationToken) {
+        return;
+      }
+
+      if (startTime === null) {
+        startTime = timestamp;
+      }
+
+      const progress = Math.min(1, (timestamp - startTime) / duration);
+      const eased =
+        progress < 0.5
+          ? 4 * Math.pow(progress, 3)
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      const top = Math.round(startY + distance * eased);
+
+      window.scrollTo({
+        top,
+        left: 0,
+        behavior: "auto",
+      });
+
+      if (progress < 1) {
+        snapRafId = window.requestAnimationFrame(step);
+        return;
+      }
+
+      snapRafId = null;
+      onComplete();
+    };
+
+    snapRafId = window.requestAnimationFrame(step);
+  };
+
+  const scrollToDemo = (smooth: boolean) => {
+    const targetY = getDemoTop();
+    if (targetY === null) {
+      return;
+    }
+
+    clearSnapTimers();
+    snapInProgress = true;
+
+    if (isIOS) {
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+
+      const restoreRootBehavior = (delay: number) => {
+        const restoreTimer = window.setTimeout(() => {
+          root.style.scrollBehavior = previousBehavior;
+        }, delay);
+        correctionTimers.push(restoreTimer);
+      };
+
+      if (smooth) {
+        const iosDistance = Math.abs(targetY - window.scrollY);
+        const iosDuration = Math.min(
+          760,
+          Math.max(460, Math.round(iosDistance * 0.9)),
+        );
+
+        animateScrollTo(targetY, iosDuration, () => {
+          forceAlignTo(targetY, true);
+          restoreRootBehavior(760);
+        });
+      } else {
+        window.scrollTo({
+          top: targetY,
+          left: 0,
+          behavior: "auto",
+        });
+        forceAlignTo(targetY, true);
+        restoreRootBehavior(560);
+      }
+      return;
+    }
+
+    window.scrollTo({
+      top: targetY,
+      left: 0,
+      behavior: smooth ? "smooth" : "auto",
+    });
+
+    if (smooth) {
+      forceAlignTo(targetY, false);
+      return;
+    }
+
+    snapInProgress = false;
+  };
 
   const snapToDemo = () => {
-    if (heroSnapped || reducedMotion || !demoEl) {
+    if (heroSnapped || reducedMotion || !demoEl || snapInProgress) {
       return;
     }
 
     heroSnapped = true;
-    demoEl.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    scrollToDemo(true);
   };
 
   const shouldSnap = () =>
-    window.scrollY < Math.max(140, window.innerHeight * 0.18);
+    !snapInProgress &&
+    window.scrollY <
+      Math.max(
+        140,
+        (window.visualViewport?.height ?? window.innerHeight) * 0.18,
+      );
 
   const onWheel = (event: WheelEvent) => {
     if (event.deltaY <= 8 || !shouldSnap()) {
       return;
     }
 
-    event.preventDefault();
+    if (event.cancelable) {
+      event.preventDefault();
+    }
     snapToDemo();
     window.removeEventListener("wheel", onWheel);
   };
@@ -722,7 +889,9 @@ import WaitlistForm from "./WaitlistForm.astro";
       return;
     }
 
-    event.preventDefault();
+    if (event.cancelable) {
+      event.preventDefault();
+    }
     snapToDemo();
     window.removeEventListener("touchmove", onTouchMove);
   };
@@ -746,30 +915,15 @@ import WaitlistForm from "./WaitlistForm.astro";
     };
 
     if (reducedMotion) {
-      demoEl.scrollIntoView({ behavior: "auto", block: "start" });
+      heroSnapped = true;
+      scrollToDemo(false);
       window.setTimeout(resetCue, 80);
       return;
     }
 
     scrollCue.classList.add("is-clicking");
-
-    gsap.to(scrollCue, {
-      y: 4,
-      opacity: 0.7,
-      duration: 0.16,
-      ease: "power2.out",
-      onComplete: () => {
-        demoEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.setTimeout(() => {
-          gsap.to(scrollCue, {
-            y: 0,
-            opacity: 1,
-            duration: 0.24,
-            ease: "power2.out",
-            onComplete: resetCue,
-          });
-        }, 420);
-      },
-    });
+    heroSnapped = true;
+    scrollToDemo(true);
+    window.setTimeout(resetCue, 420);
   });
 </script>

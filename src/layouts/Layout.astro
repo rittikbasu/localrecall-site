@@ -1,13 +1,16 @@
 ---
-import '@fontsource-variable/manrope';
-import '@fontsource/fustat/400.css';
-import '@fontsource/fustat/500.css';
-import '@fontsource/fustat/600.css';
-import '@fontsource/fustat/700.css';
-import '@fontsource/open-sans/700.css';
-import '@fontsource/open-sans/800.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '../styles/global.css';
+import "@fontsource-variable/manrope";
+import "@fontsource/fustat/400.css";
+import "@fontsource/fustat/500.css";
+import "@fontsource/fustat/600.css";
+import "@fontsource/fustat/700.css";
+import "@fontsource/eb-garamond/400-italic.css";
+import "@fontsource/open-sans/700.css";
+import "@fontsource/open-sans/800.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "../styles/global.css";
+import fustat500Woff2 from "@fontsource/fustat/files/fustat-latin-500-normal.woff2";
+import fustat600Woff2 from "@fontsource/fustat/files/fustat-latin-600-normal.woff2";
 
 interface Props {
   title?: string;
@@ -15,12 +18,12 @@ interface Props {
 }
 
 const {
-  title = 'LocalRecall — Persistent Memory for AI Coding Agents',
-  description = 'Local-first MCP memory server for AI coding agents. Persistent memory that lives on your machine. Works with Claude Code today.',
+  title = "LocalRecall — Persistent Memory for AI Coding Agents",
+  description = "Local-first MCP memory server for AI coding agents. Persistent memory that lives on your machine. Works with Claude Code today.",
 } = Astro.props;
 
 const canonicalURL = Astro.url;
-const ogImage = new URL('/localrecall-logo.png', Astro.url).toString();
+const ogImage = new URL("/localrecall-logo.png", Astro.url).toString();
 ---
 
 <!doctype html>
@@ -29,6 +32,26 @@ const ogImage = new URL('/localrecall-logo.png', Astro.url).toString();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="preload" href={fustat500Woff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fustat600Woff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/localrecall-logo.png" as="image" fetchpriority="high" />
+    <style is:global define:vars={{ fustat500Woff2, fustat600Woff2 }}>
+      @font-face {
+        font-family: "Fustat Brand";
+        src: url(var(--fustat500Woff2)) format("woff2");
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+      }
+
+      @font-face {
+        font-family: "Fustat Brand";
+        src: url(var(--fustat600Woff2)) format("woff2");
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+      }
+    </style>
     <link rel="icon" type="image/png" href="/localrecall-logo.png" />
     <link rel="canonical" href={canonicalURL} />
 
