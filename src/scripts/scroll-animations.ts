@@ -3,67 +3,129 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+type RevealOptions = {
+  y?: number;
+  duration?: number;
+  stagger?: number;
+  start?: string;
+};
+
+function getStartOffset(start: string): number {
+  const offsetToken = start.trim().split(/\s+/)[1];
+  if (!offsetToken) {
+    return window.innerHeight * 0.8;
+  }
+
+  if (offsetToken.endsWith('%')) {
+    const percent = Number.parseFloat(offsetToken);
+    if (!Number.isNaN(percent)) {
+      return window.innerHeight * (percent / 100);
+    }
+  }
+
+  return window.innerHeight * 0.8;
+}
+
+function revealOnEnter(
+  elements: HTMLElement[],
+  trigger: HTMLElement,
+  {
+    y = 24,
+    duration = 0.6,
+    stagger = 0.12,
+    start = 'top 80%',
+  }: RevealOptions = {},
+): void {
+  if (elements.length === 0) {
+    return;
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.set(elements, { clearProps: 'opacity,transform' });
+    return;
+  }
+
+  const shouldHideInitially =
+    trigger.getBoundingClientRect().top > getStartOffset(start);
+
+  if (shouldHideInitially) {
+    gsap.set(elements, {
+      y,
+      opacity: 0,
+    });
+  } else {
+    gsap.set(elements, { clearProps: 'opacity,transform' });
+  }
+
+  ScrollTrigger.create({
+    trigger,
+    start,
+    once: true,
+    onEnter: () => {
+      if (!shouldHideInitially) {
+        return;
+      }
+
+      gsap.to(elements, {
+        y: 0,
+        opacity: 1,
+        duration,
+        stagger,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        clearProps: 'opacity,transform',
+      });
+    },
+  });
+}
+
 export function initScrollAnimations(): void {
   // How It Works cards
-  const howCards = document.querySelectorAll<HTMLElement>('.how-card');
-  if (howCards.length > 0) {
-    gsap.from(howCards, {
-      scrollTrigger: {
-        trigger: howCards[0].closest('section') || howCards[0],
-        start: 'top 80%',
-      },
+  const howCards = Array.from(document.querySelectorAll<HTMLElement>('.how-card'));
+  const howSection = document.querySelector<HTMLElement>('#how-it-works');
+  if (howSection) {
+    revealOnEnter(howCards, howSection, {
       y: 40,
-      opacity: 0,
       duration: 0.7,
       stagger: 0.15,
-      ease: 'power2.out',
+      start: 'top 80%',
     });
   }
 
   // Feature cards
-  const featureCards = document.querySelectorAll<HTMLElement>('.feature-card');
-  if (featureCards.length > 0) {
-    gsap.from(featureCards, {
-      scrollTrigger: {
-        trigger: featureCards[0].closest('section') || featureCards[0],
-        start: 'top 80%',
-      },
+  const featureCards = Array.from(document.querySelectorAll<HTMLElement>('.feature-card'));
+  const featureSection = document.querySelector<HTMLElement>('#features');
+  if (featureSection) {
+    revealOnEnter(featureCards, featureSection, {
       y: 30,
-      opacity: 0,
       duration: 0.6,
       stagger: 0.12,
-      ease: 'power2.out',
+      start: 'top 80%',
     });
   }
 
   // Section headings
-  const sectionHeadings = document.querySelectorAll<HTMLElement>('.section-heading');
+  const sectionHeadings = Array.from(document.querySelectorAll<HTMLElement>('.section-heading'));
   sectionHeadings.forEach((heading) => {
-    gsap.from(heading, {
-      scrollTrigger: {
-        trigger: heading,
-        start: 'top 85%',
-      },
+    revealOnEnter([heading], heading, {
       y: 25,
-      opacity: 0,
       duration: 0.6,
-      ease: 'power2.out',
+      stagger: 0,
+      start: 'top 85%',
     });
   });
 
   // Waitlist section
   const waitlistSection = document.querySelector<HTMLElement>('#waitlist');
   if (waitlistSection) {
-    gsap.from(waitlistSection.querySelectorAll('.waitlist-animate'), {
-      scrollTrigger: {
-        trigger: waitlistSection,
-        start: 'top 75%',
-      },
+    const waitlistAnimated = Array.from(
+      waitlistSection.querySelectorAll<HTMLElement>('.waitlist-animate'),
+    );
+    revealOnEnter(waitlistAnimated, waitlistSection, {
       y: 20,
-      opacity: 0,
       duration: 0.5,
       stagger: 0.1,
-      ease: 'power2.out',
+      start: 'top 75%',
     });
   }
 }
