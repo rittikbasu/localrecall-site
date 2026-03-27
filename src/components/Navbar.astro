@@ -71,26 +71,86 @@
   }
 
   .site-nav-brand-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    flex: 0 0 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 7px;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(190, 153, 129, 0.16) 0%,
+        rgba(108, 82, 67, 0.12) 36%,
+        rgba(22, 20, 21, 0.92) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(255, 255, 255, 0.012)
+      );
+    border: 1px solid rgba(186, 147, 121, 0.2);
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.24),
+      0 1px 0 rgba(255, 255, 255, 0.08) inset,
+      0 0 0 1px rgba(186, 147, 121, 0.04);
+    -webkit-backdrop-filter: blur(10px) saturate(115%);
+    backdrop-filter: blur(10px) saturate(115%);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .site-nav-brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255, 238, 226, 0.16), transparent 42%),
+      radial-gradient(circle at 78% 76%, rgba(170, 129, 102, 0.1), transparent 46%);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .site-nav-brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: 0;
+    border-radius: 6px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0) 38%
+    );
+    opacity: 0.48;
+    pointer-events: none;
   }
 
   .site-nav-brand img {
     display: block;
-    width: 100%;
-    height: 100%;
+    position: relative;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
     object-fit: contain;
-    opacity: 0.98;
+    opacity: 0.9;
+    filter:
+      brightness(0.94)
+      drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
   }
 
   .site-nav-brand-label {
     display: block;
     color: rgba(255, 255, 255, 0.96);
     font-family: "Fustat Brand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 0.94;
@@ -145,6 +205,15 @@
     transform: translateY(-1px);
   }
 
+  .site-nav-brand:hover .site-nav-brand-mark {
+    transform: translateY(-1px);
+    border-color: rgba(198, 158, 131, 0.26);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.28),
+      0 1px 0 rgba(255, 255, 255, 0.1) inset,
+      0 0 0 1px rgba(198, 158, 131, 0.05);
+  }
+
   @media (max-width: 640px) {
     .site-nav-inner {
       margin-top: calc(env(safe-area-inset-top, 0px) + 14px);
@@ -158,14 +227,19 @@
     }
 
     .site-nav-brand-mark {
-      width: 24px;
-      height: 24px;
-      flex-basis: 24px;
+      width: 32px;
+      height: 32px;
+      flex-basis: 32px;
+      border-radius: 6px;
+    }
+
+    .site-nav-brand-mark::after {
+      border-radius: 5px;
     }
 
     .site-nav-brand-label {
       white-space: nowrap;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.035em;
     }

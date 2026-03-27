@@ -1,73 +1,490 @@
 ---
 ---
 
-<footer
-  style="
-    position: relative;
-    z-index: 10;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 28px 24px;
-  "
->
-  <div
-    style="
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    "
-  >
-    <!-- Brand -->
-    <a
-      href="/"
-      style="display: flex; align-items: center; gap: 9px; text-decoration: none; color: inherit;"
-    >
-      <img
-        src="/localrecall-logo.png"
-        alt="LocalRecall"
-        style="width: 18px; height: 18px; object-fit: contain; opacity: 0.9;"
-      />
-      <span style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.5);">LocalRecall</span>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <a class="site-footer-brand" href="/" aria-label="LocalRecall home">
+      <span class="site-footer-brand-mark" aria-hidden="true">
+        <img
+          class="site-footer-brand-logo"
+          src="/localrecall-logo.png"
+          alt=""
+          width="18"
+          height="18"
+        />
+      </span>
+      <span class="site-footer-brand-label">LocalRecall</span>
     </a>
 
-    <!-- Links -->
-    <div style="display: flex; align-items: center; gap: 24px;">
-      <span style="font-size: 13px; color: var(--text-muted);">
-        Built for Claude Code
-      </span>
+    <div class="site-footer-actions" aria-label="Footer links">
+      <button
+        class="site-footer-email"
+        type="button"
+        data-copy-email
+        data-email="hello@rittik.io"
+        aria-describedby="site-footer-copy-status"
+      >
+        <span class="site-footer-email-label">hello@rittik.io</span>
+        <span class="site-footer-email-status" data-copy-feedback aria-hidden="true">
+          <span class="site-footer-email-icon site-footer-email-copy-icon" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-copy-icon lucide-copy"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+          </span>
+          <span class="site-footer-email-icon site-footer-email-success-icon" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-copy-check-icon lucide-copy-check"
+            >
+              <path d="m12 15 2 2 4-4"></path>
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+          </span>
+        </span>
+      </button>
+
       <a
+        class="site-footer-link"
         href="https://github.com/rittikbasu/localrecall"
         target="_blank"
         rel="noopener noreferrer"
-        style="
-          font-size: 13px;
-          color: var(--text-secondary);
-          text-decoration: none;
-          transition: color 0.2s ease;
-        "
-        onmouseover="this.style.color='var(--text-primary)'"
-        onmouseout="this.style.color='var(--text-secondary)'"
       >
         GitHub
       </a>
-      <a
-        href="https://twitter.com/rittikbasu"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="
-          font-size: 13px;
-          color: var(--text-secondary);
-          text-decoration: none;
-          transition: color 0.2s ease;
-        "
-        onmouseover="this.style.color='var(--text-primary)'"
-        onmouseout="this.style.color='var(--text-secondary)'"
-      >
-        Twitter
-      </a>
     </div>
   </div>
+
+  <div id="site-footer-copy-status" class="site-footer-copy-status" aria-live="polite"></div>
 </footer>
+
+<style is:global>
+  .site-footer {
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 28px 24px;
+  }
+
+  .site-footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 24px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .site-footer-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 6px;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(190, 153, 129, 0.16) 0%,
+        rgba(108, 82, 67, 0.12) 36%,
+        rgba(22, 20, 21, 0.92) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(255, 255, 255, 0.012)
+      );
+    border: 1px solid rgba(186, 147, 121, 0.2);
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.22),
+      0 1px 0 rgba(255, 255, 255, 0.08) inset,
+      0 0 0 1px rgba(186, 147, 121, 0.04);
+    -webkit-backdrop-filter: blur(10px) saturate(115%);
+    backdrop-filter: blur(10px) saturate(115%);
+  }
+
+  .site-footer-brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255, 238, 226, 0.16), transparent 42%),
+      radial-gradient(circle at 78% 76%, rgba(170, 129, 102, 0.1), transparent 46%);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .site-footer-brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: 0;
+    border-radius: 5px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0) 38%
+    );
+    opacity: 0.48;
+    pointer-events: none;
+  }
+
+  .site-footer-brand-logo {
+    position: relative;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    opacity: 0.9;
+    filter:
+      brightness(0.94)
+      drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+  }
+
+  .site-footer-brand-label {
+    color: rgba(255, 255, 255, 0.88);
+    font-family: "Fustat Brand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .site-footer-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer-link,
+  .site-footer-email {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition:
+      color 180ms ease,
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .site-footer-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgba(244, 241, 235, 0.76);
+    cursor: pointer;
+  }
+
+  .site-footer-email:focus-visible {
+    outline: none;
+    color: rgba(244, 241, 235, 0.96);
+  }
+
+  .site-footer-email-label {
+    white-space: nowrap;
+  }
+
+  .site-footer-email-status {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    transform: translateY(0.5px);
+  }
+
+  .site-footer-email-icon {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(244, 241, 235, 0.4);
+    transition:
+      color 180ms ease,
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .site-footer-email-copy-icon {
+    opacity: 0;
+    transform: translateX(-2px);
+    pointer-events: none;
+  }
+
+  .site-footer-email-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .site-footer-email-success-icon {
+    opacity: 0;
+    transform: scale(0.82);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-footer-link:hover {
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .site-footer-email:hover {
+      transform: translateY(-1px);
+      color: rgba(244, 241, 235, 0.96);
+    }
+
+    .site-footer-email:hover .site-footer-email-copy-icon,
+    .site-footer-email:focus-visible .site-footer-email-copy-icon {
+      opacity: 0.72;
+      transform: translateX(0);
+    }
+  }
+
+  .site-footer-email[data-copy-state="copied"] .site-footer-email-success-icon {
+    color: #87e7ab;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .site-footer-email[data-copy-state="copied"] .site-footer-email-copy-icon {
+    opacity: 0;
+  }
+
+  .site-footer-copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .site-footer {
+      padding: 24px 16px;
+    }
+
+    .site-footer-inner {
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 10px;
+    }
+
+    .site-footer-actions {
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
+    .site-footer-email {
+      transform: none !important;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
+    .site-footer-email-label,
+    .site-footer-link,
+    .site-footer-brand-label {
+      white-space: nowrap;
+    }
+
+    .site-footer-brand {
+      gap: 7px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .site-footer-brand-mark {
+      width: 24px;
+      height: 24px;
+      flex-basis: 24px;
+      border-radius: 5px;
+    }
+
+    .site-footer-brand-mark::after {
+      border-radius: 4px;
+    }
+
+    .site-footer-brand-logo {
+      width: 13px;
+      height: 13px;
+    }
+
+    .site-footer-brand-label {
+      font-size: 16px;
+    }
+
+    .site-footer-link {
+      font-size: 15px;
+    }
+
+    .site-footer-email {
+      font-size: 16px;
+    }
+
+    .site-footer-link {
+      display: none;
+    }
+
+    .site-footer-email-status {
+      width: 17px;
+      height: 17px;
+      flex-basis: 17px;
+      transform: translateY(0.5px);
+    }
+
+    .site-footer-email-copy-icon {
+      display: inline-flex;
+      opacity: 0.68;
+      transform: none;
+    }
+
+    .site-footer-email[data-copy-state="copied"] .site-footer-email-success-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .site-footer-email[data-copy-state="copied"] .site-footer-email-copy-icon {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const copyButtons = document.querySelectorAll<HTMLElement>('[data-copy-email]');
+  const copyStatus = document.getElementById('site-footer-copy-status');
+
+  async function copyText(value: string): Promise<void> {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(value);
+        return;
+      } catch {
+        // Fall through to the legacy copy path below.
+      }
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-9999px';
+    textarea.style.left = '-9999px';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+
+    const copied = document.execCommand('copy');
+    document.body.removeChild(textarea);
+
+    if (!copied) {
+      throw new Error('Copy failed');
+    }
+  }
+
+  copyButtons.forEach((button) => {
+    if (button.dataset.copyBound === 'true') {
+      return;
+    }
+
+    button.dataset.copyBound = 'true';
+
+    let resetTimer: number | null = null;
+
+    const setState = (state: 'idle' | 'copied' | 'error') => {
+      if (state === 'idle') {
+        delete button.dataset.copyState;
+        return;
+      }
+
+      button.dataset.copyState = state;
+    };
+
+    button.addEventListener('click', async () => {
+      const email = button.dataset.email;
+      if (!email) {
+        return;
+      }
+
+      try {
+        await copyText(email);
+        setState('copied');
+        if (copyStatus) {
+          copyStatus.textContent = `${email} copied to clipboard.`;
+        }
+      } catch {
+        setState('idle');
+        if (copyStatus) {
+          copyStatus.textContent = `Couldn't copy ${email}.`;
+        }
+      }
+
+      if (resetTimer !== null) {
+        window.clearTimeout(resetTimer);
+      }
+
+      resetTimer = window.setTimeout(() => {
+        setState('idle');
+      }, 1800);
+    });
+  });
+</script>
