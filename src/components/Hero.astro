@@ -112,12 +112,14 @@ import WaitlistForm from "./WaitlistForm.astro";
     padding: 6px 14px;
     border-radius: 18px;
     border: 1px solid rgba(201, 123, 86, 0.24);
-    background: rgba(255, 255, 255, 0.028);
+    background: rgba(18, 16, 16, 0.3);
     color: rgba(244, 241, 235, 0.72);
     font-size: 11px;
     letter-spacing: 0.05em;
     font-weight: 610;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    -webkit-backdrop-filter: blur(10px) saturate(115%);
+    backdrop-filter: blur(10px) saturate(115%);
   }
 
   .hero-badge-dot {
@@ -133,7 +135,7 @@ import WaitlistForm from "./WaitlistForm.astro";
     margin: 22px auto 16px;
     max-width: 920px;
     color: var(--text-primary);
-    font-family: "Fustat", "Open Sans", "Manrope Variable", sans-serif;
+    font-family: "Fustat", sans-serif;
     font-size: clamp(3rem, 6.1vw, 5.2rem);
     font-weight: 700;
     letter-spacing: -0.05em;
@@ -376,12 +378,16 @@ import WaitlistForm from "./WaitlistForm.astro";
 
   .hero-scroll-mouse-shell {
     fill: rgba(244, 241, 235, 0.66);
-    transition: fill 180ms ease, opacity 180ms ease;
+    transition:
+      fill 180ms ease,
+      opacity 180ms ease;
   }
 
   .hero-scroll-mouse-wheel {
     fill: rgba(244, 241, 235, 0.78);
-    transition: fill 180ms ease, opacity 180ms ease;
+    transition:
+      fill 180ms ease,
+      opacity 180ms ease;
   }
 
   .hero-scroll-cue:hover .hero-scroll-mouse-shell,
@@ -663,6 +669,8 @@ import WaitlistForm from "./WaitlistForm.astro";
   const scrollCue = document.getElementById("hero-scroll-cue");
   let heroSnapped = false;
   let scrollCueLocked = false;
+  let scrollCueVisible = true;
+  let scrollCueRafId: number | null = null;
   let touchStartY = 0;
   let snapInProgress = false;
   let correctionTimers: number[] = [];
@@ -675,6 +683,40 @@ import WaitlistForm from "./WaitlistForm.astro";
   const isIOS =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  const getScrollCueThreshold = () =>
+    Math.max(
+      96,
+      Math.round((window.visualViewport?.height ?? window.innerHeight) * 0.12),
+    );
+
+  const setScrollCueVisible = (visible: boolean) => {
+    if (!scrollCue || scrollCueVisible === visible) {
+      return;
+    }
+
+    scrollCueVisible = visible;
+    gsap.to(scrollCue, {
+      autoAlpha: visible ? 1 : 0,
+      y: visible ? 0 : 6,
+      duration: 0.18,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+  };
+
+  const syncScrollCueVisibility = () => {
+    scrollCueRafId = null;
+    setScrollCueVisible(window.scrollY <= getScrollCueThreshold());
+  };
+
+  const queueScrollCueVisibilitySync = () => {
+    if (scrollCueRafId !== null) {
+      return;
+    }
+
+    scrollCueRafId = window.requestAnimationFrame(syncScrollCueVisibility);
+  };
 
   const clearSnapTimers = () => {
     correctionTimers.forEach((timer) => window.clearTimeout(timer));
@@ -897,8 +939,15 @@ import WaitlistForm from "./WaitlistForm.astro";
   };
 
   window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("scroll", queueScrollCueVisibilitySync, {
+    passive: true,
+  });
+  window.addEventListener("resize", queueScrollCueVisibilitySync, {
+    passive: true,
+  });
   window.addEventListener("touchstart", onTouchStart, { passive: true });
   window.addEventListener("touchmove", onTouchMove, { passive: false });
+  queueScrollCueVisibilitySync();
 
   scrollCue?.addEventListener("click", (event) => {
     event.preventDefault();

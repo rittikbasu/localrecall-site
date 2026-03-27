@@ -29,7 +29,7 @@ html {
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Fustat', 'Manrope Variable', sans-serif;
+  font-family: 'Fustat', sans-serif;
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
@@ -58,12 +58,22 @@ select {
 
 /* Cursor blink animation */
 @keyframes blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes hero-scroll-drift {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.62;
   }
