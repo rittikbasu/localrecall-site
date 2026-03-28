@@ -7,7 +7,6 @@ interface Props {
   loadingText: string;
   placeholder: string;
   statusClass: string;
-  successBehavior: 'inline' | 'replace';
   successText: string;
   wrapperClass?: string;
 }
@@ -20,7 +19,6 @@ const {
   loadingText,
   placeholder,
   statusClass,
-  successBehavior,
   successText,
   wrapperClass,
 } = Astro.props;
@@ -28,9 +26,9 @@ const {
 
 <div
   data-waitlist-root
+  data-state="idle"
   data-button-text={buttonText}
   data-loading-text={loadingText}
-  data-success-behavior={successBehavior}
   data-success-text={successText}
 >
   <form data-waitlist-form class={formClass}>
@@ -41,8 +39,10 @@ const {
             data-waitlist-email
             class={inputClass}
             type="email"
+            name="email"
             placeholder={placeholder}
             autocomplete="email"
+            inputmode="email"
             required
           />
           <button data-waitlist-btn class={buttonClass} type="submit">{buttonText}</button>
@@ -53,8 +53,10 @@ const {
             data-waitlist-email
             class={inputClass}
             type="email"
+            name="email"
             placeholder={placeholder}
             autocomplete="email"
+            inputmode="email"
             required
           />
           <button data-waitlist-btn class={buttonClass} type="submit">{buttonText}</button>
@@ -63,8 +65,152 @@ const {
     }
   </form>
 
-  <div data-waitlist-status class={statusClass} aria-live="polite"></div>
+  <div
+    data-waitlist-status
+    class:list={[statusClass, 'waitlist-live-status']}
+    aria-live="polite"
+    aria-atomic="true"
+    role="status"
+  ></div>
+
+  <div data-waitlist-success class="waitlist-success-shell" hidden>
+    <div class="waitlist-success-mark" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none">
+        <path
+          d="M5 10.5L8.5 14L15 7.5"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+
+    <div class="waitlist-success-copy">
+      <span class="waitlist-success-label">Access reserved</span>
+      <p class="waitlist-success-title">{successText}</p>
+    </div>
+  </div>
 </div>
+
+<style is:global>
+  .waitlist-live-status {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 160ms ease;
+  }
+
+  [data-waitlist-root][data-state="idle"] .waitlist-live-status,
+  [data-waitlist-root][data-state="submitting"] .waitlist-live-status {
+    pointer-events: none;
+  }
+
+  [data-waitlist-root][data-state="error"] .waitlist-live-status {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-waitlist-root][data-state="success"] .waitlist-live-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .waitlist-success-shell {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 76px;
+    margin-top: 12px;
+    padding: 12px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.03),
+        rgba(255, 255, 255, 0.012)
+      ),
+      rgba(10, 10, 11, 0.42);
+    box-shadow:
+      0 20px 44px rgba(0, 0, 0, 0.18),
+      0 1px 0 rgba(255, 255, 255, 0.045) inset;
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
+  }
+
+  .waitlist-success-mark {
+    display: none;
+  }
+
+  .waitlist-success-mark svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .waitlist-success-copy {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .waitlist-success-label {
+    display: inline-flex;
+    color: rgba(201, 123, 86, 0.76);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .waitlist-success-title {
+    margin: 0;
+    color: rgba(245, 247, 242, 0.94);
+    font-size: 0.96rem;
+    font-weight: 620;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 600px) {
+    .waitlist-success-shell {
+      min-height: 113px;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 18px;
+    }
+
+    .waitlist-success-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      color: rgba(244, 241, 235, 0.92);
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
+
+    .waitlist-success-title {
+      font-size: 0.92rem;
+    }
+
+    .waitlist-success-copy {
+      gap: 5px;
+    }
+  }
+</style>
 
 <script>
   import gsap from 'gsap';
@@ -81,18 +227,32 @@ const {
     const emailInput = root.querySelector<HTMLInputElement>('[data-waitlist-email]');
     const btn = root.querySelector<HTMLButtonElement>('[data-waitlist-btn]');
     const statusEl = root.querySelector<HTMLElement>('[data-waitlist-status]');
+    const successEl = root.querySelector<HTMLElement>('[data-waitlist-success]');
 
-    if (!form || !emailInput || !btn || !statusEl) {
+    if (!form || !emailInput || !btn || !statusEl || !successEl) {
       return;
     }
 
     const buttonText = root.dataset.buttonText || 'Join';
     const loadingText = root.dataset.loadingText || '...';
     const successText = root.dataset.successText || "You're on the list.";
-    const successBehavior = root.dataset.successBehavior || 'inline';
+    const syncButtonWidth = () => {
+      btn.style.minWidth = `${Math.ceil(btn.getBoundingClientRect().width)}px`;
+    };
+
+    const setState = (state: 'idle' | 'submitting' | 'success' | 'error') => {
+      root.dataset.state = state;
+    };
+
+    syncButtonWidth();
+    window.addEventListener('resize', syncButtonWidth);
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+
+      if (!emailInput.reportValidity()) {
+        return;
+      }
 
       const email = emailInput.value.trim();
       if (!email) return;
@@ -100,8 +260,10 @@ const {
       btn.disabled = true;
       btn.textContent = loadingText;
       btn.style.opacity = '0.7';
+      setState('submitting');
       statusEl.textContent = '';
-      statusEl.classList.remove('is-success', 'is-error');
+      form.hidden = false;
+      successEl.hidden = true;
 
       try {
         const response = await fetch('/api/waitlist', {
@@ -110,37 +272,36 @@ const {
           body: JSON.stringify({ email }),
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          throw new Error(data.error || 'Failed');
+          throw new Error(typeof data.error === 'string' ? data.error : 'Failed');
         }
 
         statusEl.textContent = successText;
-        statusEl.classList.add('is-success');
         emailInput.value = '';
+        setState('success');
 
-        if (successBehavior === 'replace') {
-          form.style.display = 'none';
-          statusEl.style.opacity = '0';
-          statusEl.style.transform = 'scale(0.95)';
+        form.hidden = true;
+        successEl.hidden = false;
+        successEl.style.opacity = '0';
+        successEl.style.transform = 'translateY(8px) scale(0.98)';
 
-          gsap.to(statusEl, {
-            opacity: 1,
-            scale: 1,
-            duration: 0.4,
-            ease: 'back.out(1.5)',
-          });
-        } else {
-          btn.textContent = 'Joined';
-          btn.style.opacity = '1';
-        }
+        gsap.to(successEl, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.46,
+          ease: 'power2.out',
+        });
       } catch (error: any) {
         statusEl.textContent = error.message === 'Too many requests'
           ? 'Too many attempts. Please try again later.'
           : error.message === 'Invalid email'
           ? 'Please enter a valid email address.'
           : 'Something went wrong. Please try again.';
-        statusEl.classList.add('is-error');
+        setState('error');
+        form.hidden = false;
+        successEl.hidden = true;
 
         gsap.fromTo(
           form,

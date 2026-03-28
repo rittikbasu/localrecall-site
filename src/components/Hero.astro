@@ -30,13 +30,10 @@ import WaitlistForm from "./WaitlistForm.astro";
         placeholder="Enter your email"
         buttonText="Join waitlist"
         loadingText="Joining..."
-        successText="You're on the list."
-        successBehavior="inline"
+        successText="I’ll email you when LocalRecall is ready."
       />
 
-      <div class="hero-waitlist-copy">
-        <!-- <span class="hero-waitlist-label">Join the waitlist</span>
-        <span class="hero-waitlist-separator" aria-hidden="true">•</span> -->
+      <div class="hero-waitlist-copy" data-waitlist-note>
         <span class="hero-waitlist-note">Launch updates only. No spam.</span>
       </div>
     </div>
@@ -194,24 +191,19 @@ import WaitlistForm from "./WaitlistForm.astro";
 
   .hero-waitlist-copy {
     display: inline-flex;
-    gap: 10px;
     justify-content: center;
     align-items: center;
     margin-top: 1px;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
   }
 
-  .hero-waitlist-label {
-    color: rgba(244, 241, 235, 0.88);
-    font-size: 14px;
-    font-weight: 590;
-    letter-spacing: -0.02em;
-  }
-
-  .hero-waitlist-separator {
-    color: rgba(244, 241, 235, 0.3);
-    font-size: 14px;
-    line-height: 1;
-    transform: translateY(-1px);
+  .hero-waitlist-panel > [data-waitlist-root][data-state="success"] + [data-waitlist-note] {
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    display: none;
   }
 
   .hero-waitlist-note {
@@ -315,11 +307,7 @@ import WaitlistForm from "./WaitlistForm.astro";
     text-align: center;
   }
 
-  .hero-waitlist-status.is-success {
-    color: #64d97c;
-  }
-
-  .hero-waitlist-status.is-error {
+  [data-waitlist-root][data-state="error"] .hero-waitlist-status {
     color: #f28585;
   }
 

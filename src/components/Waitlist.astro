@@ -84,7 +84,7 @@ import WaitlistForm from './WaitlistForm.astro';
         style="
           font-size: 15px;
           color: var(--text-secondary);
-          margin-bottom: 32px;
+          margin-bottom: 20px;
           line-height: 1.5;
         "
       >
@@ -97,11 +97,10 @@ import WaitlistForm from './WaitlistForm.astro';
         inputClass="waitlist-input"
         buttonClass="waitlist-btn"
         statusClass="waitlist-status"
-        placeholder="Enter your email"
+        placeholder="v@nightcity.net"
         buttonText="Join waitlist"
-        loadingText="..."
-        successText="You're on the list ✓"
-        successBehavior="replace"
+        loadingText="Joining..."
+        successText="I’ll email you when LocalRecall is ready."
       />
     </div>
   </div>
@@ -113,8 +112,14 @@ import WaitlistForm from './WaitlistForm.astro';
     margin-top: 0;
   }
 
-  .waitlist-form[data-waitlist-form] {
-    display: block;
+  .waitlist-card > [data-waitlist-root] {
+    display: grid;
+    gap: 8px;
+  }
+
+  .waitlist-card > [data-waitlist-root] [data-waitlist-status] {
+    order: -1;
+    margin-top: 0;
   }
 
   .waitlist-rail {
@@ -202,19 +207,12 @@ import WaitlistForm from './WaitlistForm.astro';
   }
 
   .waitlist-status {
-    display: none;
-    margin-top: 16px;
     font-size: 14px;
+    line-height: 1.25;
+    min-height: 18px;
   }
 
-  .waitlist-status.is-success {
-    display: block;
-    color: #34d399;
-    font-weight: 500;
-  }
-
-  .waitlist-status.is-error {
-    display: block;
+  [data-waitlist-root][data-state="error"] .waitlist-status {
     color: #f87171;
   }
 
